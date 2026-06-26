@@ -1,0 +1,679 @@
+*,
+*::before,
+*::after {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body,
+body * {
+  background-image: none !important;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Se eliminan barras superiores, brillos y decoraciones automáticas */
+.panel::before,
+.kpi-card::before,
+.hero-card::before,
+.guide-card::before,
+.primary-guide-card::before,
+.section-guide-panel::before,
+.manual-simulator-card::before,
+.plot-registration-card::before,
+.data-scenario-card::before,
+.scenario-card::before,
+.upload-card::before,
+.import-summary-card::before,
+.file-preview-card::before,
+.simulation-notification-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* ---------- Superficies generales ---------- */
+.app-shell {
+  gap: 16px;
+}
+
+.sidebar,
+.panel,
+.kpi-card,
+.hero-card,
+.section-guide-panel,
+.guide-card,
+.primary-guide-card,
+.manual-simulator-card,
+.plot-registration-card,
+.data-scenario-card,
+.scenario-card,
+.upload-card,
+.import-summary-card,
+.file-preview-card,
+.empty-state,
+.modal-card,
+.simulation-notification-card,
+.simulation-timer-floating,
+.toast,
+.chart-card,
+.chart-panel,
+.canvas-wrap,
+.chart-wrap,
+.table-wrap,
+.fixed-table,
+.compact-table {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+.sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+.panel,
+.kpi-card,
+.hero-card,
+.guide-card,
+.primary-guide-card,
+.section-guide-panel,
+.manual-simulator-card,
+.plot-registration-card,
+.data-scenario-card,
+.scenario-card,
+.upload-card,
+.import-summary-card,
+.file-preview-card,
+.empty-state {
+  position: relative;
+}
+
+/* ---------- Tipografía ---------- */
+h1,
+h2,
+h3,
+h4,
+.hero-card h3,
+.kpi-card h3,
+.section-heading h3,
+.modal-header h3,
+.brand-block h1,
+.manual-simulator-card h3,
+.plot-registration-card h3,
+.data-scenario-card h3,
+.scenario-card h4 {
+  color: var(--heading) !important;
+  letter-spacing: -0.02em;
+}
+
+p,
+small,
+label,
+.kpi-card p,
+.hero-card p,
+.page-description,
+.side-panel p,
+.side-status span,
+.section-heading p,
+.modal-body,
+.simulation-notification-content p,
+.simulation-timer-head span,
+.simulation-timer-main small,
+.help-text,
+.field-help,
+.card-description {
+  color: var(--muted) !important;
+}
+
+strong,
+.modal-body strong,
+.simulation-notification-content strong,
+.side-status strong {
+  color: var(--heading) !important;
+}
+
+.eyebrow,
+.hero-label,
+.panel-tag {
+  color: var(--blue-strong) !important;
+  font-weight: 700;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Marca y navegación ---------- */
+.brand-mark {
+  background: var(--blue) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.brand-block p {
+  color: var(--muted) !important;
+}
+
+.nav-item {
+  color: var(--muted-strong) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  font-weight: 600;
+  border-radius: 10px !important;
+}
+
+.nav-item:hover {
+  background: var(--panel-strong) !important;
+  color: var(--blue-strong) !important;
+  border-color: var(--border) !important;
+  transform: none !important;
+}
+
+.nav-item.active {
+  background: var(--blue-soft) !important;
+  color: var(--blue-strong) !important;
+  border-color: var(--blue-soft-2) !important;
+  box-shadow: inset 3px 0 0 var(--blue) !important;
+}
+
+.side-panel {
+  background: var(--panel-strong) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* ---------- Cajas internas y bloques secundarios ---------- */
+.side-status div,
+.mini-stats div,
+.simulation-state div,
+.weight-item,
+.report-summary div,
+.detail-card,
+.log-item,
+.guide-step,
+.parameter-item,
+.import-stat,
+.preview-item,
+.manual-result-card,
+.plot-registration-preview,
+.plot-form-section,
+.form-section,
+.validation-box,
+.help-panel,
+.filter-group,
+.manual-field,
+.manual-variable-card,
+.data-center-stat,
+.file-template-card,
+.upload-dropzone,
+.import-preview-row,
+.report-card,
+.alert-card,
+.irrigation-log-card,
+.model-formula,
+.recommendation-meta span {
+  background: var(--panel-strong) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.panel-tag,
+.badge,
+.status-pill,
+.data-pill,
+.chip,
+.metric-pill,
+.form-tag,
+.import-badge,
+.recommendation-meta span,
+.simulation-notification-content small {
+  background: var(--blue-soft) !important;
+  border: 1px solid var(--blue-soft-2) !important;
+  color: var(--blue-strong) !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- Inputs, filtros y selects ---------- */
+.search-box,
+.filters-row select,
+.filters-row input,
+.manual-control input,
+.manual-control select,
+.plot-form-grid input,
+.plot-form-grid select,
+.plot-form-grid textarea,
+.data-control input,
+.data-control select,
+.data-control textarea,
+input,
+select,
+textarea {
+  background: #ffffff !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+}
+
+.search-box {
+  background: #ffffff !important;
+}
+
+.search-box input {
+  border: none !important;
+  background: transparent !important;
+}
+
+.search-box input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+select option {
+  background: #ffffff !important;
+  color: var(--text) !important;
+}
+
+/* ---------- Botones ---------- */
+button,
+.file-btn,
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.icon-btn,
+.small-btn,
+.danger-btn {
+  border-radius: 10px !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+.primary-btn,
+.file-btn.primary,
+button.primary-btn {
+  color: #ffffff !important;
+  background: var(--blue) !important;
+  border: 1px solid var(--blue) !important;
+}
+
+.primary-btn:hover,
+.file-btn.primary:hover,
+button.primary-btn:hover {
+  background: var(--blue-strong) !important;
+  border-color: var(--blue-strong) !important;
+  transform: none !important;
+}
+
+.ghost-btn,
+.secondary-btn,
+.icon-btn,
+.small-btn,
+.file-btn,
+button.ghost-btn,
+button.secondary-btn {
+  background: #ffffff !important;
+  color: var(--blue-strong) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+
+.ghost-btn:hover,
+.secondary-btn:hover,
+.icon-btn:hover,
+.file-btn:hover,
+.small-btn:hover {
+  background: var(--blue-soft) !important;
+  border-color: var(--blue-soft-2) !important;
+  color: var(--blue-strong) !important;
+  transform: none !important;
+}
+
+.danger-btn,
+button.danger-btn {
+  background: var(--red) !important;
+  border: 1px solid var(--red) !important;
+  color: #ffffff !important;
+}
+
+.danger-btn:hover,
+button.danger-btn:hover {
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
+  transform: none !important;
+}
+
+/* ---------- Hero, KPIs y tarjetas principales ---------- */
+.hero-highlight,
+.data-hero,
+.data-center-hero,
+.manual-hero,
+.plot-registration-hero,
+.model-panel {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+.kpi-card,
+.hero-card,
+.panel {
+  background: #ffffff !important;
+}
+
+.kpi-foot {
+  color: var(--green) !important;
+  font-weight: 700;
+}
+
+.ring-score {
+  background: #ffffff !important;
+  border: 10px solid var(--blue-soft-2) !important;
+  outline: 6px solid #ffffff !important;
+}
+
+.ring-score span {
+  color: var(--blue-strong) !important;
+}
+
+canvas {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+.chart-card,
+.chart-panel,
+.canvas-wrap,
+.chart-wrap {
+  background: var(--panel-strong) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* ---------- Tablas ---------- */
+.table-wrap,
+.fixed-table,
+.compact-table {
+  background: #ffffff !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+}
+
+table {
+  color: var(--text) !important;
+  background: #ffffff !important;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+th {
+  background: var(--panel-strong) !important;
+  color: var(--muted-strong) !important;
+  font-weight: 700 !important;
+}
+
+tr.row-clickable:hover,
+tr.selected-row {
+  background: var(--blue-soft) !important;
+}
+
+/* ---------- Barras y medidores planos ---------- */
+.score-cell span,
+.risk-bar,
+.moisture-bar,
+.progress-track,
+.simulation-timer-track {
+  background: #e5e7eb !important;
+  border-radius: 999px !important;
+}
+
+.score-cell span i,
+.progress-fill,
+.simulation-timer-bar,
+.risk-fill,
+.moisture-fill,
+.score-cell .score-fill {
+  background: var(--blue) !important;
+  border-radius: 999px !important;
+}
+
+.score-cell span::before {
+  background: var(--blue) !important;
+}
+
+/* ---------- Estados semánticos ---------- */
+.status-ok,
+.badge-ok,
+.decision-wait,
+.notification-success,
+.notification-irrigation,
+.decision-chip.wait,
+.alert-level-low,
+.risk-low {
+  background: var(--green-soft) !important;
+  color: #166534 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.status-watch,
+.badge-watch,
+.decision-monitor,
+.notification-warning,
+.decision-chip.monitor,
+.alert-level-medium,
+.risk-medium {
+  background: var(--yellow-soft) !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+
+.status-danger,
+.badge-danger,
+.decision-irrigate,
+.notification-danger,
+.decision-chip.irrigate,
+.alert-level-high,
+.risk-high {
+  background: var(--red-soft) !important;
+  color: #991b1b !important;
+  border-color: #fecaca !important;
+}
+
+.status-info,
+.badge-info,
+.notification-info,
+.notification-analysis {
+  background: var(--cyan-soft) !important;
+  color: #075985 !important;
+  border-color: #bae6fd !important;
+}
+
+.model-formula {
+  background: var(--panel-strong) !important;
+  color: var(--muted-strong) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.model-formula strong {
+  color: var(--blue-strong) !important;
+}
+
+.important-note,
+.warning-note,
+.plot-form-warning {
+  background: var(--yellow-soft) !important;
+  border: 1px solid #fde68a !important;
+  color: #78350f !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.important-note strong,
+.warning-note strong,
+.plot-form-warning strong {
+  color: #78350f !important;
+}
+
+/* ---------- Modales, toast y notificaciones ---------- */
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.38) !important;
+}
+
+.modal-card {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+.toast {
+  border-color: var(--border) !important;
+  background: #ffffff !important;
+  color: var(--heading) !important;
+}
+
+.simulation-notification-card {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+.simulation-notification-card.notification-analysis,
+.simulation-notification-card.notification-info {
+  border-left: 4px solid var(--blue) !important;
+}
+
+.simulation-notification-card.notification-warning {
+  border-left: 4px solid var(--yellow) !important;
+}
+
+.simulation-notification-card.notification-danger {
+  border-left: 4px solid var(--red) !important;
+}
+
+.simulation-notification-card.notification-irrigation,
+.simulation-notification-card.notification-success {
+  border-left: 4px solid var(--green) !important;
+}
+
+.simulation-notification-icon {
+  background: var(--blue-soft) !important;
+  color: var(--blue-strong) !important;
+  border: 1px solid var(--blue-soft-2) !important;
+}
+
+.simulation-timer-floating {
+  border-color: var(--border) !important;
+  background: #ffffff !important;
+}
+
+.simulation-timer-head strong {
+  color: var(--blue-strong) !important;
+}
+
+/* ---------- Data center, formularios y carga ---------- */
+.scenario-card.active,
+.data-scenario-card.active,
+.upload-card.active,
+.file-preview-card.active {
+  border-color: var(--blue) !important;
+  background: var(--blue-soft) !important;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.drag-over {
+  background: var(--blue-soft) !important;
+  border-color: var(--blue) !important;
+  transform: none !important;
+}
+
+.preview-head,
+.modal-actions,
+.form-actions,
+.upload-actions,
+.data-actions {
+  border-color: var(--border) !important;
+}
+
+/* ---------- Colores auxiliares ---------- */
+.indicator-green,
+.text-green,
+.value-ok {
+  color: var(--green) !important;
+}
+
+.indicator-yellow,
+.text-yellow,
+.value-warning {
+  color: var(--yellow) !important;
+}
+
+.indicator-red,
+.text-red,
+.value-danger {
+  color: var(--red) !important;
+}
+
+.indicator-blue,
+.text-blue,
+.value-info {
+  color: var(--blue-strong) !important;
+}
+
+hr,
+.divider {
+  border-color: var(--border) !important;
+}
+
+/* ---------- Scrollbars simples ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- Reducción de movimiento visual ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Ajuste popup de simulación ---------- */
+
+.simulation-timer-floating {
+  border-color: var(--border) !important;
+  background: #ffffff !important;
+}
+
+.simulation-timer-head strong {
+  color: var(--blue-strong) !important;
+}
+
+.simulation-timer-bar {
+  background: #e5e7eb !important;
+  border: none !important;
+}
+
+.simulation-timer-bar span {
+  background: var(--blue) !important;
+}

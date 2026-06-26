@@ -1,0 +1,161 @@
+<section class="page-section" id="section-plots">
+  <section class="workspace-grid plots-workspace-grid">
+    <article class="panel panel-main plots-main-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Estado por parcela</p>
+          <h3>Monitoreo por parcelas</h3>
+          <p class="section-mini-help">
+            Revisa todas las parcelas registradas, filtra por estado y selecciona una tarjeta para abrir el detalle técnico completo.
+          </p>
+        </div>
+
+        <div class="plots-header-actions">
+          <button class="primary-btn small-btn" type="button" onclick="openPlotRegistrationModal()">
+            Agregar parcela
+          </button>
+
+          <button class="ghost-btn small-btn" type="button" onclick="openDataQuickAccessPanel()">
+            Crear sorteadas
+          </button>
+
+          <span class="badge">Vista por tarjetas</span>
+        </div>
+      </div>
+
+      <section class="plots-section-summary" aria-label="Resumen de parcelas">
+        <div class="plots-summary-item">
+          <span>Parcelas registradas</span>
+          <strong id="plotsTotalCount">0</strong>
+        </div>
+
+        <div class="plots-summary-item">
+          <span>Visibles con filtros</span>
+          <strong id="plotsVisibleCount">0</strong>
+        </div>
+
+        <div class="plots-summary-item">
+          <span>Críticas</span>
+          <strong id="plotsCriticalCount">0</strong>
+        </div>
+
+        <div class="plots-summary-item">
+          <span>Con riego sugerido</span>
+          <strong id="plotsIrrigationCount">0</strong>
+        </div>
+      </section>
+
+      <div class="filter-help-card">
+        <div>
+          <p class="eyebrow">Filtros</p>
+          <h4>Encuentra rápidamente qué parcela necesita atención</h4>
+          <p>
+            Puedes buscar por nombre, cultivo, suelo, ambiente, estado, decisión o palabras relacionadas como seco, agua, calor, urgente, estable o revisar.
+          </p>
+        </div>
+
+        <button class="ghost-btn small-btn" id="resetFiltersButton" type="button">
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div class="filters-toolbar">
+        <label class="plot-search-field">
+          Buscar parcela
+          <input
+            id="plotSearchInput"
+            type="search"
+            placeholder="Ej: seco, necesita agua, calor, urgente, estable, cultivo, suelo..."
+          />
+        </label>
+
+        <div class="filters-row filters-row-advanced">
+          <label>
+            Cultivo
+            <select id="cropFilter">
+              <option value="all">Todos</option>
+            </select>
+          </label>
+
+          <label>
+            Estado
+            <select id="statusFilter">
+              <option value="all">Todos</option>
+              <option value="Óptimo">Óptimo</option>
+              <option value="Monitoreo">Monitoreo</option>
+              <option value="Atención">Atención</option>
+              <option value="Crítico">Crítico</option>
+            </select>
+          </label>
+
+          <label>
+            Decisión
+            <select id="decisionFilter">
+              <option value="all">Todas</option>
+              <option value="No regar">No regar</option>
+              <option value="Monitorear">Monitorear</option>
+              <option value="Esperar intervalo">Esperar intervalo</option>
+              <option value="Riego recomendado">Riego recomendado</option>
+              <option value="Riego urgente">Riego urgente</option>
+            </select>
+          </label>
+
+          <label>
+            Perfil ambiental
+            <select id="environmentFilter">
+              <option value="all">Todos</option>
+            </select>
+          </label>
+
+          <label>
+            Tipo de suelo
+            <select id="soilFilter">
+              <option value="all">Todos</option>
+            </select>
+          </label>
+
+          <label>
+            INR mínimo
+            <input id="minIndexFilter" type="number" min="0" max="100" step="1" placeholder="0" />
+          </label>
+
+          <label>
+            INR máximo
+            <input id="maxIndexFilter" type="number" min="0" max="100" step="1" placeholder="100" />
+          </label>
+        </div>
+
+        <div class="filter-status-line">
+          <strong id="filteredResultsLabel">Mostrando todas las parcelas</strong>
+          <span id="activeFilterChips" class="active-filter-chips"></span>
+        </div>
+      </div>
+
+      <div id="plotsCardsGrid" class="plot-card-grid" aria-label="Resumen visual de parcelas"></div>
+    </article>
+  </section>
+
+  <div class="modal-backdrop" id="plotDetailModal" hidden>
+    <div
+      class="modal-card large-modal plot-detail-modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="plotDetailModalTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Detalle de parcela</p>
+          <h3 id="plotDetailModalTitle">Parcela seleccionada</h3>
+        </div>
+
+        <button class="icon-btn" id="closePlotDetailModalBtn" type="button" aria-label="Cerrar detalle de parcela">
+          ×
+        </button>
+      </div>
+
+      <div class="detail-card compact-detail" id="plotDetailModalCard">
+        <p class="empty-state">Selecciona una parcela para revisar sus métricas.</p>
+      </div>
+    </div>
+  </div>
+</section>

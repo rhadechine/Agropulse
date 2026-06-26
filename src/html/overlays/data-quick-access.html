@@ -1,0 +1,98 @@
+<section class="data-quick-access" id="dataQuickAccessPanel" hidden aria-label="Datos y escenarios versión rápida">
+  <div class="data-quick-access-header">
+    <div>
+      <p class="eyebrow">Datos y escenarios</p>
+      <h3>Datos y escenarios</h3>
+      <p>Versión corta para aplicar condiciones y escenarios a parcelas ya registradas.</p>
+    </div>
+
+    <button class="icon-btn" id="dataQuickAccessCloseBtn" type="button" aria-label="Cerrar datos y escenarios">
+      ×
+    </button>
+  </div>
+
+  <div class="data-quick-access-body">
+    <div class="quick-data-summary" id="dataQuickAccessSummary">
+      <span>Cargando resumen de datos...</span>
+    </div>
+
+    <div class="quick-access-section">
+      <div class="quick-section-heading">
+        <strong>Alcance de aplicación</strong>
+        <span>Elige si los cambios afectan todas las parcelas o solo las parcelas seleccionadas.</span>
+      </div>
+
+      <div class="quick-control-grid">
+        <label>
+          Aplicar a
+          <select id="quickScenarioScopeSelect">
+            <option value="all">Todas las parcelas</option>
+            <option value="checked">Parcelas seleccionadas</option>
+          </select>
+        </label>
+
+        <label>
+          Intensidad
+          <input type="range" id="quickScenarioIntensityRange" min="1" max="3" step="1" value="2" />
+          <span id="quickScenarioIntensityLabel">Media</span>
+        </label>
+      </div>
+
+      <div class="quick-target-checklist" id="quickScenarioTargetChecklist" hidden></div>
+    </div>
+
+    <div class="quick-access-section">
+      <div class="quick-section-heading">
+        <strong>Escenarios frecuentes</strong>
+        <span>Selecciona un escenario. El escenario activo quedará marcado visualmente y se aplicará al alcance elegido.</span>
+      </div>
+
+      <div class="quick-action-grid quick-scenario-grid">
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="normalDay" aria-pressed="false">Día normal</button>
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="warmDryDay" aria-pressed="false">Cálido seco</button>
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="mildDeficit" aria-pressed="false">Déficit leve</button>
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="severeDeficit" aria-pressed="false">Estrés severo</button>
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="sandyCritical" aria-pressed="false">Suelo arenoso crítico</button>
+        <button class="ghost-btn small-btn" type="button" data-quick-scenario-id="recentIrrigation" aria-pressed="false">Riego reciente</button>
+      </div>
+    </div>
+
+    <div class="quick-access-section">
+      <div class="quick-section-heading">
+        <strong>Aplicar datos a parcelas existentes</strong>
+        <span>Modifica ambiente, condición hídrica, suelo o cultivo sin crear parcelas nuevas.</span>
+      </div>
+
+      <div class="quick-control-grid">
+        <label>
+          Ambiente
+          <select id="quickControlledEnvironmentSelect"></select>
+        </label>
+
+        <label>
+          Condición hídrica
+          <select id="quickControlledMoistureSelect">
+            <option value="normal">Normal</option>
+            <option value="dry">Seca</option>
+            <option value="critical">Crítica</option>
+            <option value="wet">Húmeda</option>
+          </select>
+        </label>
+
+        <label>
+          Tipo de suelo
+          <select id="quickControlledSoilSelect"></select>
+        </label>
+
+        <label>
+          Cultivo
+          <select id="quickControlledCropSelect"></select>
+        </label>
+      </div>
+
+      <button class="primary-btn small-btn" id="quickRandomizeExistingBtn" type="button">
+        Aplicar a parcelas
+      </button>
+    </div>
+  </div>
+</section>

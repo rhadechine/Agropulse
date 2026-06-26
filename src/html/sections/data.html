@@ -1,0 +1,201 @@
+<section class="page-section" id="section-data">
+  <section class="data-center-grid">
+    <article class="panel data-hero-card panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Centro de datos</p>
+          <h3>Fuentes de datos, escenarios y pruebas</h3>
+          <p class="section-mini-help">
+            Usa esta sección para decidir con qué datos trabajará el dashboard: datos propios,
+            escenarios predefinidos, parcelas sorteadas con lógica, simulación automática,
+            simulación manual o datos importados.
+          </p>
+        </div>
+        <span class="badge">No mezcla datos sin trazabilidad</span>
+      </div>
+
+      <div class="data-source-strip" id="activeDatasetSummary"></div>
+    </article>
+
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Fuente activa</p>
+          <h3>Qué está alimentando el sistema</h3>
+        </div>
+      </div>
+
+      <div class="active-source-card" id="dataSourceActiveCard"></div>
+
+      <div class="source-mode-list" id="dataSourceModeList"></div>
+    </article>
+
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Base técnica</p>
+          <h3>Catálogos usados por el modelo</h3>
+        </div>
+      </div>
+
+      <div class="catalog-summary" id="dataCatalogSummary"></div>
+    </article>
+
+    <article class="panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Escenarios rápidos</p>
+          <h3>Prueba comportamientos realistas sin mover controles uno por uno</h3>
+          <p class="section-mini-help">
+            Selecciona el alcance, la intensidad y el escenario climático. Si eliges parcelas
+            seleccionadas, el escenario se aplica desde un único botón general para mantener coherencia.
+          </p>
+        </div>
+      </div>
+
+      <div class="scenario-toolbar">
+        <label>
+          Aplicar a
+          <select id="scenarioScopeSelect">
+            <option value="all">Todas las parcelas</option>
+            <option value="checked">Parcelas seleccionadas</option>
+          </select>
+        </label>
+
+        <label>
+          Intensidad
+          <input type="range" id="scenarioIntensityRange" min="1" max="3" step="1" value="2" />
+          <span id="scenarioIntensityLabel">Media</span>
+        </label>
+      </div>
+
+      <div class="scenario-target-checklist" id="scenarioTargetChecklist" hidden></div>
+
+      <div class="scenario-grid" id="scenarioCardsContainer"></div>
+
+      <div class="scenario-selected-action" id="scenarioSelectedActionPanel" hidden>
+        <div>
+          <p class="eyebrow">Escenario listo</p>
+          <h4 id="scenarioSelectedScenarioLabel">Selecciona un escenario</h4>
+          <p>
+            Cuando trabajes con parcelas seleccionadas, primero marca las parcelas, luego elige el escenario
+            climático y finalmente aplica el cambio desde este botón.
+          </p>
+        </div>
+
+        <button class="primary-btn" id="applySelectedScenarioBtn" type="button">
+          Aplicar escenario a parcelas seleccionadas
+        </button>
+      </div>
+    </article>
+
+    <article class="panel generated-plots-panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Crear parcelas sorteadas</p>
+          <h3>Datos sorteados con lógica</h3>
+          <p class="section-mini-help">
+            Crea parcelas nuevas sin números sueltos ni pruebas incoherentes. El sistema combina cultivo,
+            suelo, ambiente y condición hídrica para generar parcelas defendibles y trazables.
+          </p>
+        </div>
+      </div>
+
+      <div class="controlled-generator-layout">
+        <div class="controlled-generator-form">
+          <label>
+            Ambiente
+            <select id="controlledEnvironmentSelect"></select>
+          </label>
+
+          <label>
+            Condición hídrica
+            <select id="controlledMoistureSelect">
+              <option value="normal">Normal</option>
+              <option value="dry">Seca</option>
+              <option value="critical">Crítica</option>
+              <option value="wet">Húmeda</option>
+            </select>
+          </label>
+
+          <label>
+            Tipo de suelo
+            <select id="controlledSoilSelect"></select>
+          </label>
+
+          <label>
+            Cultivo
+            <select id="controlledCropSelect"></select>
+          </label>
+
+          <label>
+            Parcelas nuevas
+            <input type="number" id="generatedPlotCount" min="1" max="8" value="3" />
+          </label>
+        </div>
+
+        <div class="generated-plots-info">
+          <strong>Cómo se generan</strong>
+          <p>
+            Cada parcela creada toma valores coherentes con el perfil elegido: humedad, suelo,
+            cultivo, temperatura, radiación, viento, eficiencia, caudal y área.
+          </p>
+          <p>
+            Las parcelas nuevas se agregan al sistema con historial y trazabilidad para que luego
+            puedan usarse en lecturas, riegos, escenarios y reportes.
+          </p>
+
+          <button class="primary-btn" id="addGeneratedParcelsBtn" type="button">
+            Crear parcelas sorteadas
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Historial de ejecuciones</p>
+          <h3>Simulaciones, escenarios y pruebas guardadas</h3>
+          <p class="section-mini-help">
+            Guarda evidencia de lo que se probó: simulación automática, lectura manual,
+            escenarios rápidos, datos importados o creación de parcelas sorteadas.
+          </p>
+        </div>
+        <div class="section-actions-row">
+          <button class="ghost-btn small-btn" id="exportRunsButton" type="button">
+            Exportar historial
+          </button>
+          <button class="ghost-btn small-btn" id="clearRunsButton" type="button">
+            Limpiar historial
+          </button>
+        </div>
+      </div>
+
+      <div class="run-history-list" id="simulationRunHistory"></div>
+    </article>
+
+    <article class="panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Mantenimiento</p>
+          <h3>Reset completo del sistema</h3>
+          <p class="section-mini-help">
+            Usa esta acción antes de pruebas importantes. Elimina parcelas, lecturas, riegos,
+            simulaciones, notificaciones, preferencias, localStorage e IndexedDB.
+          </p>
+        </div>
+        <div class="section-actions-row">
+          <button class="danger-btn small-btn" id="hardResetSystemBtn" type="button">
+            Resetear todo
+          </button>
+        </div>
+      </div>
+
+      <div class="important-note">
+        <strong>Importante:</strong>
+        esta acción deja el sistema como recién abierto. No conserva datos de prueba anteriores.
+      </div>
+    </article>
+  </section>
+</section>

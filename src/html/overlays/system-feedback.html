@@ -1,0 +1,125 @@
+<section class="notification-center-trigger" aria-label="Centro de notificaciones">
+  <button
+    class="notification-inbox-button"
+    id="notificationInboxButton"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="notificationDrawer"
+    aria-expanded="false"
+  >
+    <span class="notification-inbox-icon" aria-hidden="true">N</span>
+    <span class="notification-inbox-text">
+      <strong>Notificaciones</strong>
+      <small id="notificationDrawerSummary">Sin notificaciones</small>
+    </span>
+    <span class="notification-unread-badge" id="notificationUnreadBadge" hidden>0</span>
+  </button>
+</section>
+
+<div class="notification-drawer-backdrop" id="notificationDrawerBackdrop" hidden></div>
+
+<aside
+  class="notification-drawer"
+  id="notificationDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="notificationDrawerTitle"
+  hidden
+>
+  <header class="notification-drawer-header">
+    <div>
+      <span class="notification-drawer-kicker">Centro de actividad</span>
+      <h3 id="notificationDrawerTitle">Notificaciones del sistema</h3>
+      <p>Alertas, análisis y eventos generados durante la simulación o el uso del dashboard.</p>
+    </div>
+
+    <button
+      class="notification-drawer-close"
+      id="closeNotificationDrawerBtn"
+      type="button"
+      aria-label="Cerrar centro de notificaciones"
+    >
+      ×
+    </button>
+  </header>
+
+  <div class="notification-drawer-actions">
+    <button class="secondary-btn compact-action" id="markNotificationsReadBtn" type="button">
+      Marcar como leídas
+    </button>
+
+    <button class="ghost-btn compact-action" id="clearNotificationsBtn" type="button">
+      Limpiar buzón
+    </button>
+  </div>
+
+  <div class="notification-empty-state" id="notificationEmptyState">
+    <strong>No hay notificaciones todavía</strong>
+    <p>
+      Cuando ejecutes simulaciones, generes escenarios o el sistema detecte eventos relevantes,
+      aparecerán registrados aquí.
+    </p>
+  </div>
+
+  <div class="notification-inbox-list" id="notificationInboxList"></div>
+</aside>
+
+<div
+  class="simulation-notification-stack"
+  id="simulationNotificationStack"
+  aria-live="polite"
+  aria-atomic="false"
+  hidden
+></div>
+
+<section
+  class="simulation-timer-floating"
+  id="simulationTimerFloating"
+  hidden
+  aria-live="polite"
+  aria-label="Temporizador de simulación automática"
+>
+  <div class="simulation-timer-head">
+    <div>
+      <span>Simulación automática</span>
+      <strong id="simulationTimerStatus">Sin iniciar</strong>
+    </div>
+
+    <div class="simulation-timer-actions">
+      <button
+        class="simulation-timer-action"
+        id="simulationTimerMinimizeBtn"
+        type="button"
+        aria-label="Minimizar temporizador"
+      >
+        −
+      </button>
+
+      <button
+        class="simulation-timer-action"
+        id="simulationTimerCloseBtn"
+        type="button"
+        aria-label="Cerrar temporizador"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+
+  <div class="simulation-timer-body">
+    <div class="simulation-timer-main">
+      <span id="simulationCountdownValue">00:00</span>
+      <small id="simulationTimerStep">0/0 muestras</small>
+    </div>
+
+    <div class="simulation-timer-bar" aria-hidden="true">
+      <span id="simulationTimerProgress"></span>
+    </div>
+
+    <div class="simulation-timer-savings" id="simulationTimerSavings">
+      Ahorro estimado: 0 L · 0%
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

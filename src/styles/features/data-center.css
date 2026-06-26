@@ -1,0 +1,570 @@
+.data-center-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.data-hero-card {
+  background:
+    linear-gradient(135deg, rgba(96, 165, 250, 0.1), transparent 32%),
+    linear-gradient(135deg, rgba(52, 211, 153, 0.08), rgba(17, 31, 45, 0.86));
+}
+
+.data-source-strip,
+.catalog-summary,
+.source-mode-list,
+.scenario-comparison,
+.run-history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.data-source-strip {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.data-source-pill,
+.catalog-card,
+.source-mode-card,
+.comparison-card,
+.run-card,
+.active-source-card,
+.scenario-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.data-source-pill,
+.catalog-card,
+.source-mode-card,
+.comparison-card,
+.run-card,
+.active-source-card {
+  padding: 16px;
+}
+
+.data-source-pill span,
+.catalog-card span,
+.source-mode-card span,
+.comparison-card span,
+.run-card span,
+.active-source-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.data-source-pill strong,
+.catalog-card strong,
+.source-mode-card strong,
+.comparison-card strong,
+.run-card strong,
+.active-source-card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.active-source-card {
+  background:
+    linear-gradient(135deg, rgba(52, 211, 153, 0.1), transparent 40%),
+    rgba(255, 255, 255, 0.045);
+}
+
+.active-source-card strong {
+  font-size: 1.25rem;
+}
+
+.source-mode-card {
+  display: grid;
+  gap: 7px;
+}
+
+.source-mode-card.active {
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.source-mode-card p,
+.scenario-card p,
+.run-card p,
+.comparison-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.catalog-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.catalog-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.88rem;
+}
+
+/* ==============================
+   Escenarios rápidos
+   ============================== */
+
+.scenario-toolbar,
+.controlled-generator-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.scenario-toolbar label,
+.controlled-generator-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.scenario-toolbar select,
+.scenario-toolbar input,
+.controlled-generator-form select,
+.controlled-generator-form input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  outline: none;
+}
+
+.scenario-toolbar select option,
+.controlled-generator-form select option {
+  background: #0f1c2a;
+  color: var(--text);
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scenario-card {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.scenario-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.28);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.scenario-card.active,
+.scenario-card.scenario-card-active {
+  border-color: var(--blue-soft-2);
+  background:
+    linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(255, 255, 255, 0.055));
+  box-shadow:
+    inset 4px 0 0 var(--blue),
+    0 0 0 3px rgba(96, 165, 250, 0.12);
+}
+
+.scenario-card.active .scenario-card-head strong,
+.scenario-card.scenario-card-active .scenario-card-head strong {
+  color: var(--blue);
+}
+
+.scenario-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scenario-card-head strong {
+  display: block;
+  font-size: 1.02rem;
+}
+
+.scenario-card-head span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 13px;
+  background: rgba(96, 165, 250, 0.14);
+}
+
+.scenario-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.scenario-tags span,
+.run-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #c7d7ea;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.76rem;
+}
+
+.scenario-card button {
+  justify-self: start;
+}
+
+.scenario-card.active button,
+.scenario-card.scenario-card-active button,
+.quick-scenario-grid button.active,
+.quick-scenario-grid button.scenario-button-active {
+  border-color: var(--blue-soft-2);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.scenario-selected-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(96, 165, 250, 0.12), rgba(255, 255, 255, 0.045));
+}
+
+.scenario-selected-action[hidden] {
+  display: none !important;
+}
+
+.scenario-selected-action h4,
+.scenario-selected-action p {
+  margin: 0;
+}
+
+.scenario-selected-action h4 {
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.scenario-selected-action p {
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.scenario-selected-action button {
+  min-width: 240px;
+}
+
+/* ==============================
+   Crear parcelas sorteadas
+   ============================== */
+
+.generated-plots-panel {
+  background:
+    linear-gradient(135deg, rgba(52, 211, 153, 0.08), transparent 34%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.controlled-generator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.8fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.controlled-generator-form {
+  grid-template-columns: repeat(5, minmax(130px, 1fr));
+  margin-bottom: 0;
+}
+
+.generated-plots-info {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.generated-plots-info strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.generated-plots-info p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.generated-plots-info button {
+  margin-top: 6px;
+  width: 100%;
+}
+
+.data-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ==============================
+   Historial y mantenimiento
+   ============================== */
+
+.scenario-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.comparison-card.delta-positive strong {
+  color: var(--red);
+}
+
+.comparison-card.delta-negative strong {
+  color: var(--green);
+}
+
+.comparison-card.delta-neutral strong {
+  color: var(--blue);
+}
+
+.run-history-list {
+  max-height: 420px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.run-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.run-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.run-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  color: #8ff0c9;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.run-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.section-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ==============================
+   Selector de parcelas para escenarios
+   ============================== */
+
+.scenario-target-checklist,
+.quick-target-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-strong);
+}
+
+.scenario-target-checklist[hidden],
+.quick-target-checklist[hidden] {
+  display: none !important;
+}
+
+.scenario-target-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.scenario-target-item:hover {
+  border-color: var(--blue-soft-2);
+  background: var(--blue-soft);
+}
+
+.scenario-target-item input {
+  margin-top: 4px;
+  accent-color: var(--blue);
+}
+
+.scenario-target-item strong {
+  display: block;
+  color: var(--heading);
+  font-size: 0.9rem;
+}
+
+.scenario-target-item small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.scenario-target-item em {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted-strong);
+  font-size: 0.78rem;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.scenario-target-counter {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--muted-strong);
+  font-size: 0.86rem;
+}
+
+.scenario-target-counter strong {
+  color: var(--heading);
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+
+@media (max-width: 1540px) {
+  .scenario-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .data-source-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .controlled-generator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .controlled-generator-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1040px) {
+  .data-center-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .data-source-strip,
+  .catalog-summary,
+  .controlled-generator-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scenario-selected-action {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scenario-selected-action button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .data-center-grid,
+  .scenario-grid,
+  .catalog-summary,
+  .scenario-toolbar,
+  .controlled-generator-form,
+  .data-actions-grid,
+  .scenario-comparison,
+  .data-source-strip,
+  .run-card,
+  .scenario-target-checklist,
+  .quick-target-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .section-actions-row {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .section-actions-row button {
+    width: 100%;
+  }
+
+  .run-history-list {
+    max-height: none;
+  }
+
+  .scenario-card {
+    padding: 14px;
+  }
+
+  .generated-plots-info {
+    padding: 14px;
+  }
+}

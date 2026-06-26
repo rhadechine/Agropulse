@@ -1,0 +1,954 @@
+.model-panel {
+  background: var(--panel);
+}
+
+.model-formula {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  border-radius: 14px;
+  color: var(--muted-strong);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.model-formula strong {
+  color: var(--blue-strong);
+  white-space: nowrap;
+}
+
+.weights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+.fixed-table {
+  max-height: calc(100vh - 330px);
+  min-height: 360px;
+}
+
+.compact-table {
+  max-height: 380px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted-strong);
+  font-weight: 700;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--panel-strong);
+  z-index: 1;
+}
+
+td small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+tr.row-clickable {
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+tr.row-clickable:hover,
+tr.selected-row {
+  background: var(--blue-soft);
+}
+
+.score-cell {
+  display: grid;
+  grid-template-columns: 38px minmax(70px, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.score-cell strong {
+  font-size: 0.95rem;
+}
+
+.score-cell span {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.score-cell span i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}
+
+.status-pill,
+.rec-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-optimo,
+.rec-ok {
+  background: var(--green-soft);
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.status-monitor,
+.rec-monitor,
+.rec-wait {
+  background: var(--blue-soft);
+  color: var(--blue-strong);
+  border: 1px solid var(--blue-soft-2);
+}
+
+.status-atencion,
+.rec-soon {
+  background: var(--yellow-soft);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.status-critico,
+.rec-now {
+  background: var(--red-soft);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.detail-card {
+  min-height: 300px;
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.side-detail-panel {
+  position: sticky;
+  top: 20px;
+}
+
+.compact-detail {
+  min-height: auto;
+}
+
+.empty-state {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-grid h4,
+.detail-grid p {
+  margin: 0;
+}
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.detail-top p {
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.decision-box {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+}
+
+.decision-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.decision-box strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.3rem;
+}
+
+.decision-box p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+}
+
+.metric-box span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.82rem;
+}
+
+.metric-box strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 1.06rem;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   Humedad calibrada / Barra y rangos sin superposición
+   ========================================================= */
+
+.moisture-range-block {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-shell {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  overflow: visible;
+  background: #e5e7eb;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}
+
+.progress-marker {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--heading);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+.marker-critical {
+  background: var(--red);
+}
+
+.marker-field {
+  background: var(--cyan);
+}
+
+.range-labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.range-labels span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  line-height: 1.2;
+}
+
+.range-labels strong {
+  color: var(--heading);
+  font-size: 0.75rem;
+}
+
+/* =========================================================
+   Interpretación de lecturas
+   ========================================================= */
+
+.soil-note,
+.explain-list,
+.interpretation-box,
+.help-text,
+.decision-guide div {
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.soil-note strong,
+.explain-list strong,
+.interpretation-box strong,
+.decision-guide strong {
+  display: block;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.interpretation-box + .interpretation-box {
+  margin-top: 12px;
+}
+
+.reading-global-summary {
+  border-left: 4px solid var(--blue);
+}
+
+.reading-summary-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reading-summary-list span {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--muted-strong);
+}
+
+.reading-summary-list strong {
+  display: inline;
+  margin: 0;
+  color: var(--heading);
+}
+
+.reading-behavior-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.reading-behavior-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.reading-behavior-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--heading);
+}
+
+.reading-behavior-item p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.explain-list p + p {
+  margin-top: 8px;
+}
+
+/* =========================================================
+   Alertas y logs generales
+   ========================================================= */
+
+.alerts-list,
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scroll-list {
+  max-height: 390px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.compact-list {
+  max-height: 310px;
+  overflow: auto;
+}
+
+.alert-item,
+.log-item {
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.alert-item strong,
+.log-item strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.alert-item p,
+.alert-item span,
+.log-item p,
+.log-item span {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.alert-item > span {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-strong);
+  font-size: 0.78rem;
+}
+
+.alert-priority-high {
+  border-left: 4px solid var(--red);
+}
+
+.alert-priority-medium {
+  border-left: 4px solid var(--yellow);
+}
+
+.alert-priority-watch {
+  border-left: 4px solid var(--blue);
+}
+
+.alert-priority-low {
+  border-left: 4px solid var(--green);
+}
+
+.log-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+
+.log-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.log-metrics span {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-strong);
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   Riegos / Resumen auditable e historial
+   ========================================================= */
+
+.irrigation-audit-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.irrigation-audit-summary:empty {
+  display: none;
+}
+
+.data-source-pill {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+}
+
+.data-source-pill span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.data-source-pill strong {
+  color: var(--heading);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.irrigation-audit-list {
+  max-height: 520px;
+  padding-right: 6px;
+}
+
+.irrigation-audit-item {
+  display: grid;
+  gap: 14px;
+  background: #ffffff;
+}
+
+.irrigation-audit-body {
+  display: grid;
+  gap: 12px;
+}
+
+.irrigation-audit-reason {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-strong);
+}
+
+.irrigation-audit-reason span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.irrigation-audit-reason p {
+  margin: 0;
+  color: var(--muted-strong);
+  line-height: 1.45;
+}
+
+.irrigation-audit-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.irrigation-audit-metrics div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.irrigation-audit-metrics span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+.irrigation-audit-metrics strong {
+  margin: 0;
+  color: var(--heading);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.irrigation-filter-panel {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-strong);
+}
+
+/* =========================================================
+   Canvas
+   ========================================================= */
+
+canvas {
+  display: block;
+  width: 100%;
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.decision-guide {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Estados vacíos operativos */
+.empty-state-panel {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  min-height: 180px;
+  padding: 18px;
+  background: var(--panel-strong);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state-panel strong {
+  color: var(--heading);
+  font-size: 0.98rem;
+}
+
+.empty-state-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-actions,
+.manual-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+button:disabled,
+button[disabled],
+select:disabled,
+input:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.55 !important;
+}
+
+/* Filtros */
+.plot-search-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.plot-search-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.active-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.active-filter-chips span,
+.muted-chip {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  color: var(--muted-strong);
+  font-size: 0.78rem;
+}
+
+/* Vista responsive de parcelas solo en tarjetas */
+.plots-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.plots-main-panel {
+  min-width: 0;
+}
+
+.plots-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plots-section-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.plots-summary-item {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-strong);
+}
+
+.plots-summary-item span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.plots-summary-item strong {
+  color: var(--heading);
+  font-size: 1.25rem;
+}
+
+.filters-toolbar {
+  min-width: 0;
+}
+
+.filters-row-advanced {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.filter-status-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plot-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+  align-items: stretch;
+}
+
+.plots-empty-state {
+  grid-column: 1 / -1;
+}
+
+.plot-summary-card {
+  display: grid;
+  gap: 11px;
+  width: 100%;
+  min-height: 230px;
+  padding: 16px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.plot-summary-card:hover,
+.plot-summary-card.active {
+  border-color: var(--blue-soft-2);
+  background: var(--blue-soft);
+  transform: translateY(-1px);
+}
+
+.plot-summary-card:focus-visible {
+  outline: 3px solid var(--blue-soft-2);
+  outline-offset: 2px;
+}
+
+.plot-summary-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plot-summary-top > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.plot-summary-top strong {
+  color: var(--heading);
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.plot-summary-card span,
+.plot-summary-card small {
+  color: var(--muted-strong);
+  font-size: 0.84rem;
+}
+
+.plot-summary-subtitle {
+  display: block;
+  line-height: 1.45;
+}
+
+.plot-summary-decision {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.plot-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.plot-summary-metrics span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+}
+
+.plot-summary-metrics b {
+  color: var(--heading);
+  font-size: 1rem;
+}
+
+.plot-summary-metrics small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.plot-summary-footer {
+  display: block;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+.detail-preview-action {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-preview-action p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1020px) {
+  .plots-section-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .range-labels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .weights-grid,
+  .actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .side-detail-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .weights-grid,
+  .actions-grid,
+  .decision-guide,
+  .metric-grid,
+  .range-labels,
+  .plots-section-summary,
+  .plot-card-grid,
+  .plot-summary-metrics,
+  .irrigation-audit-summary,
+  .irrigation-audit-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .plot-summary-card {
+    min-height: auto;
+  }
+
+  .plot-summary-top,
+  .log-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plots-header-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .plots-header-actions button {
+    width: 100%;
+  }
+
+  .scroll-list,
+  .irrigation-audit-list {
+    max-height: none;
+  }
+
+  .irrigation-audit-item {
+    padding: 14px;
+  }
+}

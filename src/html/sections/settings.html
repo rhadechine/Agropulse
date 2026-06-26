@@ -1,0 +1,75 @@
+<section class="page-section" id="section-settings">
+  <section class="settings-grid simulation-settings-grid">
+    <article class="panel panel-wide simulation-settings-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Configuración de la simulación</p>
+          <h3>Distribución temporal del modelo</h3>
+          <p class="section-mini-help">
+            Configura cómo se comporta el modelo en el tiempo. Esta sección no modifica perfiles de riego,
+            cultivos, suelos ni valores ambientales; únicamente define la lectura, la resolución base y la
+            duración de la simulación.
+          </p>
+        </div>
+      </div>
+
+      <div class="simulation-config-note">
+        <strong>Qué controla esta configuración</strong>
+        <p>
+          La lectura define cómo se agrupan los datos para el análisis. La resolución base indica cada cuánto
+          avanza una muestra simulada. La duración define cuánto tiempo total se quiere representar durante
+          la simulación.
+        </p>
+      </div>
+
+      <div class="filters-row settings-controls simulation-settings-controls">
+        <label>
+          Lectura del modelo
+          <select id="aggregationPeriodSelect"></select>
+        </label>
+
+        <label>
+          Resolución base
+          <select id="sampleIntervalSelect"></select>
+        </label>
+
+        <label>
+          Simular por
+          <select id="simulationModeSelect"></select>
+        </label>
+      </div>
+
+      <div class="simulation-state simulation-config-summary">
+        <div>
+          <span>Lectura configurada</span>
+          <strong id="simulationReadingLabel">Por día</strong>
+        </div>
+
+        <div>
+          <span>Resolución base</span>
+          <strong id="simulationResolutionLabel">Cada hora</strong>
+        </div>
+
+        <div>
+          <span>Duración seleccionada</span>
+          <strong id="simulationModeLabel">12 minutos</strong>
+        </div>
+
+        <div>
+          <span>Escala temporal</span>
+          <strong id="simulationScaleLabel">1 muestra · 12 min por muestra</strong>
+        </div>
+
+        <div>
+          <span>Progreso</span>
+          <strong id="simulationProgressLabel">Sin iniciar</strong>
+        </div>
+
+        <div>
+          <span>Tiempo restante</span>
+          <strong id="simulationCountdownLabel">00:00</strong>
+        </div>
+      </div>
+    </article>
+  </section>
+</section>

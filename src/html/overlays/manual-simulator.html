@@ -1,0 +1,77 @@
+<section class="manual-simulator" id="manualSimulatorPanel" hidden aria-label="Simulación manual de parámetros">
+  <div class="manual-simulator-header" id="manualSimulatorDragHandle">
+    <div>
+      <p class="eyebrow">Simulación manual</p>
+      <h3>Calibrar lectura de parcela</h3>
+    </div>
+
+    <div class="manual-window-actions">
+      <button class="icon-btn" id="manualHelpBtn" type="button" aria-label="Abrir ayuda de simulación manual">?</button>
+      <button class="icon-btn" id="manualSimulatorMinimizeBtn" type="button" aria-label="Minimizar simulación manual">−</button>
+      <button class="icon-btn" id="manualSimulatorCloseBtn" type="button" aria-label="Cerrar simulación manual">×</button>
+    </div>
+  </div>
+
+  <div class="manual-simulator-body" id="manualSimulatorBody">
+    <aside class="manual-help-panel" id="manualHelpPanel" hidden>
+      <div>
+        <strong>Guía rápida</strong>
+        <p>
+          Este panel registra lecturas manuales de monitoreo. La decisión de riego depende de humedad,
+          déficit hídrico, ambiente, cultivo e intervalo mínimo. El área, caudal y eficiencia solo afectan
+          litros, duración y agua bruta cuando realmente existe recomendación de riego.
+        </p>
+      </div>
+
+      <button class="ghost-btn small-btn" id="manualHelpCloseBtn" type="button">Cerrar ayuda</button>
+    </aside>
+
+    <section class="manual-scope-card">
+      <label class="manual-field">
+        <span>Alcance de aplicación</span>
+        <select id="manualApplyScopeSelect">
+          <option value="all">Aplicar a todas las parcelas</option>
+          <option value="selected">Aplicar a parcelas seleccionadas</option>
+        </select>
+      </label>
+
+      <p>
+        Define primero si la lectura se aplicará a todas las parcelas o únicamente a un grupo marcado.
+        Los parámetros que calibres abajo se aplicarán según este alcance.
+      </p>
+    </section>
+
+    <section class="manual-target-card" id="manualTargetChecklistCard" hidden>
+      <div class="manual-target-head">
+        <div>
+          <strong>Parcelas seleccionadas</strong>
+          <p>Marca una por una las parcelas que recibirán esta lectura manual.</p>
+        </div>
+
+        <span id="manualTargetCounter">0 seleccionadas</span>
+      </div>
+
+      <div class="manual-target-checklist" id="manualTargetChecklist"></div>
+    </section>
+
+    <div class="manual-parameter-intro">
+      <strong>Parámetros de lectura</strong>
+      <p>
+        Ajusta los valores que quieres registrar. Si el alcance es “todas las parcelas”, estos valores se aplican a todas.
+        Si el alcance es “parcelas seleccionadas”, solo se aplican a las parcelas marcadas.
+      </p>
+    </div>
+
+    <div class="manual-controls" id="manualControlsContainer"></div>
+
+    <div class="manual-summary compact-manual-summary" id="manualSimulationSummary">
+      <span>Selecciona el alcance y mueve los controles para estimar la lectura.</span>
+    </div>
+
+    <div class="manual-actions-row manual-actions-single">
+      <button class="primary-btn" id="manualSaveReadingBtn" type="button">
+        Aplicar lectura
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,171 @@
+<section class="page-section" id="section-help">
+          <section class="help-layout" aria-label="Ayuda y documentación del sistema">
+            <article class="panel help-hero panel-wide">
+              <div class="section-guide-panel" id="sectionGuidePanel">
+                <div class="guide-main-copy">
+                  <p class="eyebrow" id="sectionGuideEyebrow">Ayuda del sistema</p>
+                  <h3 id="sectionGuideTitle">Sobre AgroPulse</h3>
+                  <p id="sectionGuideText">
+                    Centro de ayuda para entender el flujo del dashboard, la lectura de parcelas, el significado de las decisiones y el origen de los datos.
+                  </p>
+                </div>
+
+                <div class="guide-steps" id="sectionGuideSteps"></div>
+              </div>
+            </article>
+
+            <article class="panel panel-wide help-card-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Flujo recomendado</p>
+                  <h3>Cómo usar el sistema sin perderse</h3>
+                </div>
+              </div>
+
+              <div class="help-flow-grid">
+                <div class="help-flow-item">
+                  <span>1</span>
+                  <div>
+                    <strong>Revisa el resumen</strong>
+                    <p>Empieza por la recomendación general, el porcentaje de necesidad promedio, las alertas y el ahorro estimado.</p>
+                  </div>
+                </div>
+                <div class="help-flow-item">
+                  <span>2</span>
+                  <div>
+                    <strong>Filtra las parcelas</strong>
+                    <p>Entra a Parcelas y usa cultivo, suelo, estado, decisión o búsqueda para encontrar las zonas que realmente necesitan revisión.</p>
+                  </div>
+                </div>
+                <div class="help-flow-item">
+                  <span>3</span>
+                  <div>
+                    <strong>Abre el detalle</strong>
+                    <p>Selecciona una parcela y confirma la decisión con humedad, agua disponible, déficit, ETc, litros y minutos sugeridos.</p>
+                  </div>
+                </div>
+                <div class="help-flow-item">
+                  <span>4</span>
+                  <div>
+                    <strong>Simula o reporta</strong>
+                    <p>Prueba escenarios, carga datos externos, ejecuta simulación automática o descarga un reporte con trazabilidad.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel panel-wide help-card-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Guías por módulo</p>
+                  <h3>Qué revisar en cada apartado</h3>
+                </div>
+              </div>
+
+              <div class="help-guide-grid">
+                <article class="help-guide-card">
+                  <strong>Resumen</strong>
+                  <p>Vista ejecutiva para saber si el sistema está estable, qué parcelas requieren atención y cuánto ahorro genera el riego optimizado.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="overview">Ir a resumen</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Parcelas</strong>
+                  <p>Centro operativo para filtrar, seleccionar y justificar decisiones por parcela usando el índice de necesidad de riego.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="plots">Ir a parcelas</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Lecturas</strong>
+                  <p>Gráficos para confirmar tendencias de humedad, ambiente, radiación, temperatura y comportamiento por periodo.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="readings">Ir a lecturas</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Riegos</strong>
+                  <p>Bitácora de eventos, alertas y comparación entre consumo fijo y consumo optimizado.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="irrigation">Ir a riegos</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Reportes</strong>
+                  <p>Zona para importar Excel o CSV, descargar plantilla y generar evidencia exportable del análisis.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="reports">Ir a reportes</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Datos y escenarios</strong>
+                  <p>Administra fuente activa, escenarios rápidos, generación controlada, comparación antes/después e historial de pruebas.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="data">Ir a datos</button>
+                </article>
+                <article class="help-guide-card">
+                  <strong>Configuración</strong>
+                  <p>Ajusta perfil ambiental, periodo de análisis e intervalo de muestra para cambiar el contexto de simulación.</p>
+                  <button class="ghost-btn small-btn" type="button" data-jump="settings">Ir a configuración</button>
+                </article>
+              </div>
+            </article>
+
+            <article class="panel help-card-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Decisiones del modelo</p>
+                  <h3>Qué significa cada estado</h3>
+                </div>
+              </div>
+
+              <div class="decision-guide help-decision-guide">
+                <div>
+                  <strong>No regar</strong>
+                  <p>La humedad calibrada y el agua disponible son suficientes para el cultivo.</p>
+                </div>
+                <div>
+                  <strong>Monitorear</strong>
+                  <p>Hay señales tempranas de déficit, pero el balance todavía no justifica riego.</p>
+                </div>
+                <div>
+                  <strong>Esperar intervalo</strong>
+                  <p>Existe demanda moderada, pero aún no se cumple el intervalo mínimo entre riegos.</p>
+                </div>
+                <div>
+                  <strong>Riego recomendado</strong>
+                  <p>El déficit hídrico y la demanda ambiental justifican aplicar agua.</p>
+                </div>
+                <div>
+                  <strong>Riego urgente</strong>
+                  <p>La parcela está cerca de humedad crítica o con agua disponible muy baja.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel help-card-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Datos manipulados</p>
+                  <h3>Qué variables mira el sistema</h3>
+                </div>
+              </div>
+
+              <div class="help-definition-list">
+                <div><strong>Humedad del suelo</strong><p>Indica qué tan seco o húmedo está el terreno. Es la señal principal para decidir riego.</p></div>
+                <div><strong>Tipo de suelo</strong><p>Define retención de agua: arenoso pierde más rápido, arcilloso retiene más.</p></div>
+                <div><strong>Cultivo y etapa</strong><p>Ajustan sensibilidad, profundidad de raíz y coeficiente de cultivo.</p></div>
+                <div><strong>Ambiente</strong><p>Temperatura, humedad del aire, radiación y viento afectan la pérdida de agua.</p></div>
+                <div><strong>Riego disponible</strong><p>Caudal, eficiencia, área y tiempo permiten traducir déficit en litros y minutos.</p></div>
+              </div>
+            </article>
+
+            <article class="panel panel-wide help-card-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Glosario técnico</p>
+                  <h3>Conceptos clave del dashboard</h3>
+                </div>
+              </div>
+
+              <div class="help-glossary-grid">
+                <div><strong>INR</strong><p>Índice de necesidad de riego. Resume riesgo hídrico, déficit, ambiente e intervalo de riego.</p></div>
+                <div><strong>Agua disponible</strong><p>Diferencia útil entre capacidad de campo y punto de marchitez dentro de la zona radicular.</p></div>
+                <div><strong>Déficit hídrico</strong><p>Agua que falta para llevar la parcela a una humedad objetivo segura.</p></div>
+                <div><strong>ETc</strong><p>Evapotranspiración del cultivo. Representa la pérdida aproximada de agua por clima y cultivo.</p></div>
+                <div><strong>Capacidad de campo</strong><p>Nivel de humedad que el suelo puede retener después de drenar el exceso de agua.</p></div>
+                <div><strong>Punto de marchitez</strong><p>Límite inferior donde el cultivo empieza a sufrir estrés por falta de agua.</p></div>
+              </div>
+            </article>
+          </section>
+        </section>

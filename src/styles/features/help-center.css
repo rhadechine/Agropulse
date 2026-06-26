@@ -1,0 +1,206 @@
+.page-section:not(#section-help) .section-mini-help,
+.page-section:not(#section-help) .filter-help-card,
+.page-section:not(#section-help) .help-text {
+  display: none !important;
+}
+
+#section-overview .overview-grid,
+#section-plots .workspace-grid,
+#section-readings .charts-grid,
+#section-irrigation .charts-grid,
+#section-reports .reports-grid,
+#section-data .data-center-grid,
+#section-settings .settings-grid {
+  margin-top: 0;
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.help-layout .panel-wide {
+  grid-column: 1 / -1;
+}
+
+.help-hero {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+#section-help .section-guide-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(360px, 1.35fr);
+  gap: 16px;
+  padding: 20px;
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  background: #ffffff !important;
+}
+
+#section-help .guide-main-copy h3,
+#section-help .guide-main-copy p {
+  margin: 0;
+}
+
+#section-help .guide-main-copy h3 {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  color: var(--heading) !important;
+}
+
+#section-help .guide-main-copy p:last-child {
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--muted) !important;
+  line-height: 1.55;
+}
+
+#section-help .guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#section-help .guide-step-pill,
+.help-flow-item,
+.help-guide-card,
+.help-definition-list > div,
+.help-glossary-grid > div,
+.help-decision-guide > div {
+  background: var(--panel-strong) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+#section-help .guide-step-pill {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+}
+
+#section-help .guide-step-pill span,
+.help-flow-item > span {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--blue) !important;
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+#section-help .guide-step-pill p {
+  margin: 0;
+  color: var(--muted-strong) !important;
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+
+.help-card-block {
+  padding: 18px !important;
+}
+
+.help-flow-grid,
+.help-guide-grid,
+.help-glossary-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.help-flow-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.help-guide-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.help-glossary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.help-flow-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+}
+
+.help-guide-card,
+.help-definition-list > div,
+.help-glossary-grid > div {
+  padding: 14px;
+}
+
+.help-guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.help-guide-card .small-btn {
+  margin-top: auto;
+}
+
+.help-definition-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.help-decision-guide {
+  margin-top: 14px;
+}
+
+.help-flow-item strong,
+.help-guide-card strong,
+.help-definition-list strong,
+.help-glossary-grid strong,
+.help-decision-guide strong {
+  display: block;
+  color: var(--heading) !important;
+  font-size: 0.95rem;
+}
+
+.help-flow-item p,
+.help-guide-card p,
+.help-definition-list p,
+.help-glossary-grid p,
+.help-decision-guide p {
+  margin: 6px 0 0;
+  color: var(--muted) !important;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1280px) {
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #section-help .section-guide-panel,
+  #section-help .guide-steps,
+  .help-flow-grid,
+  .help-guide-grid,
+  .help-glossary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #section-help .section-guide-panel,
+  #section-help .guide-steps,
+  .help-flow-grid,
+  .help-guide-grid,
+  .help-glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}

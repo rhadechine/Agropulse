@@ -1,0 +1,73 @@
+<section class="page-section" id="section-reports">
+          <section class="reports-grid">
+            <article class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Importar / exportar</p>
+                  <h3>Importación y reporte del sistema</h3>
+                  <p class="section-mini-help">Usa esta zona para cargar datos externos o descargar evidencia del análisis. La simulación se maneja desde el botón principal del dashboard.</p>
+                </div>
+              </div>
+
+              <input
+                type="file"
+                id="excelInput"
+                class="visually-hidden"
+                accept=".xlsx,.xls,.csv"
+              />
+
+              <div class="actions-grid">
+                <label class="primary-btn file-btn" for="excelInput">
+                  Subir datos Excel/CSV
+                </label>
+                <button class="ghost-btn" id="downloadTemplateBtn" type="button">
+                  Descargar plantilla
+                </button>
+                <button class="ghost-btn" id="downloadReportBtn" type="button">
+                  Descargar reporte
+                </button>
+              </div>
+
+              <p class="help-text">
+                La plantilla utiliza parámetros directos del modelo: humedad calibrada,
+                suelo, ambiente, cultivo, riego, perfil ambiental y fecha de lectura.
+              </p>
+            </article>
+
+            <article class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Resumen exportable</p>
+                  <h3>Estado del reporte</h3>
+                </div>
+              </div>
+              <div id="reportSummary" class="report-summary"></div>
+            </article>
+
+            <article class="panel model-panel panel-wide">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Modelo</p>
+                  <h3>Modelo híbrido: índice + balance hídrico</h3>
+                </div>
+                <span class="badge">Modelo explicable</span>
+              </div>
+
+              <div class="model-formula">
+                <strong>Balance =</strong>
+                <span>
+                  agua disponible − evapotranspiración del periodo + agua aplicada
+                </span>
+              </div>
+
+              <div class="model-formula">
+                <strong>Riego =</strong>
+                <span>
+                  déficit hídrico en mm → litros requeridos → minutos según caudal y eficiencia
+                </span>
+              </div>
+
+              <div class="weights-grid" id="weightsGrid"></div>
+            </article>
+          </section>
+        </section>

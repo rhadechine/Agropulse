@@ -1,0 +1,384 @@
+<div class="modal-backdrop" id="plotRegistrationModal" hidden>
+  <div
+    class="modal-card large-modal plot-wizard-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="plotRegistrationModalTitle"
+  >
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Registro de parcela</p>
+        <h3 id="plotRegistrationModalTitle">Agregar parcela</h3>
+      </div>
+
+      <button class="icon-btn" id="closePlotRegistrationModalBtn" type="button" aria-label="Cerrar">
+        ×
+      </button>
+    </div>
+
+    <form class="plot-form" id="plotRegistrationForm" novalidate>
+      <div class="plot-form-intro compact-intro">
+        <p>
+          Puedes registrar una parcela manualmente, crear varias parcelas por grupos o generar parcelas sorteadas.
+          Las lecturas iniciales y los parámetros técnicos avanzados son opcionales.
+        </p>
+      </div>
+
+      <div class="plot-mode-switch" aria-label="Tipo de creación de parcela">
+        <button type="button" class="plot-mode-option active" data-plot-mode="manual">
+          <strong>Registro manual</strong>
+          <span>Crear una parcela o varios grupos configurados.</span>
+        </button>
+
+        <button type="button" class="plot-mode-option" data-plot-mode="generated">
+          <strong>Parcelas sorteadas</strong>
+          <span>Crear parcelas rápidas para pruebas o simulación.</span>
+        </button>
+      </div>
+
+      <div class="plot-form-errors" id="plotRegistrationErrors" role="alert" aria-live="polite" hidden></div>
+
+      <div class="plot-mode-panel" id="plotManualModePanel" data-plot-mode-panel="manual">
+        <div class="plot-step-nav" aria-label="Pasos para agregar parcela manual">
+          <button type="button" class="plot-step-tab active" data-plot-step-target="basic">1. Perfil</button>
+          <button type="button" class="plot-step-tab" data-plot-step-target="readings">2. Lecturas</button>
+          <button type="button" class="plot-step-tab" data-plot-step-target="technical">3. Parámetros</button>
+          <button type="button" class="plot-step-tab" data-plot-step-target="irrigation">4. Riego</button>
+          <button type="button" class="plot-step-tab" data-plot-step-target="preview">5. Confirmar</button>
+        </div>
+
+        <section class="plot-form-section" data-plot-step="basic">
+          <div class="plot-form-section-title">
+            <strong>Identificación y perfil base</strong>
+            <span>
+              Define una parcela individual. Si necesitas crear varias parcelas con combinaciones diferentes,
+              activa la creación por grupos al final de esta sección.
+            </span>
+          </div>
+
+          <div class="plot-form-grid compact-grid">
+            <label>
+              Nombre de la parcela
+              <input
+                type="text"
+                name="name"
+                data-plot-field="name"
+                placeholder="Ej: Parcela Occidente"
+                autocomplete="off"
+              />
+            </label>
+
+            <label>
+              Cultivo
+              <select name="crop" data-plot-field="crop"></select>
+            </label>
+
+            <label>
+              Etapa del cultivo
+              <select name="cropStage" data-plot-field="cropStage"></select>
+            </label>
+
+            <label>
+              Tipo de suelo
+              <select name="soilType" data-plot-field="soilType"></select>
+            </label>
+
+            <label>
+              Perfil ambiental
+              <select name="environmentProfile" data-plot-field="environmentProfile"></select>
+            </label>
+          </div>
+
+          <div class="manual-batch-panel">
+            <div class="manual-batch-head">
+              <div>
+                <strong>Creación manual por grupos</strong>
+                <p>
+                  Úsalo si en una misma creación quieres registrar varias parcelas con perfiles diferentes,
+                  por ejemplo 4 arenosas de hortalizas y 3 francas de flores.
+                </p>
+              </div>
+
+              <label class="switch-row">
+                <input type="checkbox" id="plotManualBatchToggle" />
+                <span>Crear varios grupos</span>
+              </label>
+            </div>
+
+            <div class="manual-batch-builder" id="plotManualBatchBuilder" hidden>
+              <div class="manual-batch-list" id="plotManualBatchList"></div>
+
+              <div class="manual-batch-actions">
+                <button class="ghost-btn small-btn" id="plotAddManualBatchGroupBtn" type="button">
+                  Agregar grupo
+                </button>
+                <span id="plotManualBatchSummary">Sin grupos configurados.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="plot-form-section" data-plot-step="readings">
+          <div class="plot-form-section-title with-inline-control">
+            <div>
+              <strong>Lecturas iniciales</strong>
+              <span>
+                Opcional. No se recomienda personalizarlas si no tienes mediciones reales; los valores sugeridos son suficientes para arrancar.
+              </span>
+            </div>
+
+            <label class="switch-row">
+              <input type="checkbox" id="plotCustomizeReadings" />
+              <span>Personalizar</span>
+            </label>
+          </div>
+
+          <div class="optional-warning" data-optional-message="readings">
+            Se usarán lecturas sugeridas según el perfil ambiental. Activa “Personalizar” solo si tienes datos medidos.
+          </div>
+
+          <div class="plot-form-grid numeric-grid optional-body" data-optional-body="readings" hidden>
+            <label>
+              Humedad calibrada del suelo (%)
+              <input type="number" name="soilMoisture" data-plot-field="soilMoisture" min="0" max="100" step="1" />
+            </label>
+
+            <label>
+              Temperatura del suelo (°C)
+              <input type="number" name="soilTemperature" data-plot-field="soilTemperature" min="0" max="45" step="1" />
+            </label>
+
+            <label>
+              Temperatura ambiente (°C)
+              <input type="number" name="temperature" data-plot-field="temperature" min="0" max="50" step="1" />
+            </label>
+
+            <label>
+              Humedad ambiente (%)
+              <input type="number" name="airHumidity" data-plot-field="airHumidity" min="0" max="100" step="1" />
+            </label>
+
+            <label>
+              Radiación solar (0-100)
+              <input type="number" name="radiation" data-plot-field="radiation" min="0" max="100" step="1" />
+            </label>
+
+            <label>
+              Velocidad del viento (km/h)
+              <input type="number" name="windSpeed" data-plot-field="windSpeed" min="0" max="50" step="0.5" />
+            </label>
+          </div>
+        </section>
+
+        <section class="plot-form-section" data-plot-step="technical">
+          <div class="plot-form-section-title with-inline-control">
+            <div>
+              <strong>Parámetros de suelo y cultivo</strong>
+              <span>
+                Opcional. Se recomienda mantener los parámetros sugeridos porque ya vienen ajustados por suelo, cultivo y etapa.
+              </span>
+            </div>
+
+            <label class="switch-row">
+              <input type="checkbox" id="plotCustomizeTechnical" />
+              <span>Personalizar</span>
+            </label>
+          </div>
+
+          <div class="optional-warning" data-optional-message="technical">
+            Se usarán parámetros técnicos sugeridos. Personalízalos solo si tienes una razón técnica clara.
+          </div>
+
+          <div class="plot-form-grid numeric-grid optional-body" data-optional-body="technical" hidden>
+            <label>
+              Capacidad de campo (%)
+              <input type="number" name="fieldCapacity" data-plot-field="fieldCapacity" min="10" max="90" step="1" />
+            </label>
+
+            <label>
+              Punto de marchitez (%)
+              <input type="number" name="wiltingPoint" data-plot-field="wiltingPoint" min="0" max="70" step="1" />
+            </label>
+
+            <label>
+              Humedad objetivo (%)
+              <input type="number" name="targetMoisture" data-plot-field="targetMoisture" min="20" max="90" step="1" />
+            </label>
+
+            <label>
+              Humedad crítica (%)
+              <input type="number" name="criticalMoisture" data-plot-field="criticalMoisture" min="5" max="80" step="1" />
+            </label>
+
+            <label>
+              Sensibilidad del cultivo
+              <input type="number" name="sensitivity" data-plot-field="sensitivity" min="0.5" max="2" step="0.05" />
+            </label>
+
+            <label>
+              Profundidad de raíz (cm)
+              <input type="number" name="rootDepthCm" data-plot-field="rootDepthCm" min="5" max="150" step="1" />
+            </label>
+
+            <label>
+              Coeficiente del cultivo Kc
+              <input type="number" name="cropCoefficient" data-plot-field="cropCoefficient" min="0.2" max="1.5" step="0.05" />
+            </label>
+          </div>
+        </section>
+
+        <section class="plot-form-section" data-plot-step="irrigation">
+          <div class="plot-form-section-title">
+            <strong>Riego e infraestructura</strong>
+            <span>
+              Estos valores no deciden si se riega; calculan volumen, eficiencia y minutos cuando el modelo detecta necesidad real.
+            </span>
+          </div>
+
+          <div class="plot-form-grid numeric-grid compact-grid">
+            <label>
+              Horas desde último riego
+              <input
+                type="number"
+                name="hoursSinceLastIrrigation"
+                data-plot-field="hoursSinceLastIrrigation"
+                min="0"
+                max="336"
+                step="0.5"
+              />
+            </label>
+
+            <label>
+              Intervalo mínimo de riego (h)
+              <input
+                type="number"
+                name="minimumIrrigationInterval"
+                data-plot-field="minimumIrrigationInterval"
+                min="1"
+                max="48"
+                step="0.5"
+              />
+            </label>
+
+            <label>
+              Eficiencia del riego (0-1)
+              <input
+                type="number"
+                name="irrigationEfficiency"
+                data-plot-field="irrigationEfficiency"
+                min="0.2"
+                max="1"
+                step="0.01"
+              />
+            </label>
+
+            <label>
+              Caudal (L/min)
+              <input type="number" name="flowLpm" data-plot-field="flowLpm" min="1" max="10000" step="1" />
+            </label>
+
+            <label>
+              Área de riego (m²)
+              <input type="number" name="areaM2" data-plot-field="areaM2" min="1" max="1000000" step="1" />
+            </label>
+          </div>
+        </section>
+
+        <section class="plot-form-section preview-section" data-plot-step="preview">
+          <div class="plot-form-section-title">
+            <strong>Vista previa antes de confirmar</strong>
+            <span>
+              Revisa cómo quedaría la parcela o los grupos antes de guardar.
+            </span>
+          </div>
+
+          <div class="plot-registration-preview" id="plotRegistrationPreview">
+            Completa los datos para calcular la vista previa.
+          </div>
+        </section>
+
+        <div class="modal-actions sticky-actions wizard-actions">
+          <button class="ghost-btn" id="cancelPlotRegistrationBtn" type="button">
+            Cancelar
+          </button>
+
+          <button class="ghost-btn" id="plotRegistrationDefaultsBtn" type="button">
+            Usar sugeridos
+          </button>
+
+          <button class="ghost-btn" id="plotRegistrationPrevStepBtn" type="button">
+            Anterior
+          </button>
+
+          <button class="ghost-btn" id="plotRegistrationNextStepBtn" type="button">
+            Siguiente
+          </button>
+
+          <button class="primary-btn" id="plotRegistrationSubmitBtn" type="submit">
+            Guardar parcela
+          </button>
+        </div>
+      </div>
+
+      <section class="plot-mode-panel generated-standalone-panel" id="plotGeneratedModePanel" data-plot-mode-panel="generated" hidden>
+        <div class="plot-form-section generated-plot-section">
+          <div class="plot-form-section-title">
+            <strong>Crear parcelas sorteadas</strong>
+            <span>
+              Esta opción es independiente del flujo manual. Crea varias parcelas coherentes con ambiente,
+              condición hídrica, suelo y cultivo para pruebas o simulaciones.
+            </span>
+          </div>
+
+          <div class="plot-form-grid compact-grid">
+            <label>
+              Ambiente
+              <select id="plotGeneratedEnvironmentSelect"></select>
+            </label>
+
+            <label>
+              Condición hídrica
+              <select id="plotGeneratedMoistureSelect">
+                <option value="normal">Normal</option>
+                <option value="dry">Seca</option>
+                <option value="critical">Crítica</option>
+                <option value="wet">Húmeda</option>
+              </select>
+            </label>
+
+            <label>
+              Tipo de suelo
+              <select id="plotGeneratedSoilSelect"></select>
+            </label>
+
+            <label>
+              Cultivo
+              <select id="plotGeneratedCropSelect"></select>
+            </label>
+
+            <label>
+              Parcelas nuevas
+              <input type="number" id="plotGeneratedCount" min="1" max="50" value="3" />
+            </label>
+          </div>
+
+          <div class="plot-generator-actions">
+            <button class="primary-btn" id="plotGenerateParcelsBtn" type="button">
+              Crear parcelas sorteadas
+            </button>
+
+            <p>
+              Las parcelas generadas quedan guardadas y aparecerán en Resumen, Parcelas, Lecturas y Simulador manual.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-actions sticky-actions generated-actions">
+          <button class="ghost-btn" id="cancelGeneratedPlotRegistrationBtn" type="button">
+            Cancelar
+          </button>
+        </div>
+      </section>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="modal-backdrop" id="simulationModal" hidden>
+  <div
+    class="modal-card simulation-config-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="simulationModalTitle"
+  >
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Simulación del sistema</p>
+        <h3 id="simulationModalTitle">Iniciar simulación</h3>
+      </div>
+
+      <button class="icon-btn" id="closeSimulationModalBtn" type="button" aria-label="Cerrar">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body simulation-modal-body">
+      <p>
+        Antes de iniciar, define cuánto tiempo total quieres representar. La resolución base
+        y la lectura del modelo se configuran desde Configuración de la simulación.
+      </p>
+
+      <div class="simulation-plan-card">
+        <label>
+          Simular por
+          <select id="simulationPlanSelect">
+            <option value="duration12m">12 minutos</option>
+            <option value="duration24m">24 minutos</option>
+            <option value="duration1h">1 hora</option>
+            <option value="duration12h">12 horas</option>
+            <option value="duration24h">24 horas</option>
+            <option value="duration7d">7 días</option>
+            <option value="duration30d">30 días</option>
+            <option value="duration12mo">12 meses</option>
+            <option value="duration1y">1 año</option>
+          </select>
+        </label>
+
+        <p id="simulationPlanDescription">
+          Selecciona la duración total de la simulación. El sistema calculará la cantidad
+          de muestras según la resolución base configurada.
+        </p>
+      </div>
+
+      <div class="simulation-modal-info-grid">
+        <div class="important-note">
+          <strong>Distribución temporal</strong>
+          <p>
+            La simulación avanzará por muestras. Cada muestra representa el intervalo definido
+            como resolución base: 15 minutos, 30 minutos, una hora, un día, una semana,
+            un mes o un año.
+          </p>
+        </div>
+
+        <div class="simulation-modal-note">
+          <strong>Sin cambiar perfiles</strong>
+          <p>
+            Este inicio no modifica cultivos, suelos, perfiles de riego ni valores ambientales.
+            Solo define la duración que se ejecutará con la configuración temporal activa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost-btn" id="cancelSimulationBtn" type="button">
+        Cancelar
+      </button>
+      <button class="primary-btn" id="startSimulationBtn" type="button">
+        Iniciar simulación
+      </button>
+    </div>
+  </div>
+</div>

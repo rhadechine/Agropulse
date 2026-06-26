@@ -1,0 +1,121 @@
+<section class="page-section" id="section-readings">
+  <section class="charts-grid readings-grid">
+    <article class="panel chart-panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tendencia</p>
+          <h3>Humedad calibrada del suelo</h3>
+          <p class="section-mini-help">
+            Sirve para ver si la parcela se está secando, estabilizando o recuperando después de un riego.
+          </p>
+        </div>
+
+        <span class="badge" id="readingsAggregationLabel">Agrupado por día</span>
+      </div>
+
+      <div class="filter-help-card readings-filter-card">
+        <div>
+          <p class="eyebrow">Lecturas</p>
+          <h4>Ver comportamiento por parcela y periodo</h4>
+          <p>
+            Ajusta la parcela, el rango de tiempo y la agrupación para analizar el comportamiento de humedad,
+            ambiente y tendencia de las muestras.
+          </p>
+        </div>
+
+        <div class="readings-controls">
+          <label class="compact-control">
+            Parcela
+            <select id="readingInterpretationPlotSelect">
+              <option value="selected">Parcela seleccionada</option>
+              <option value="all">Resumen general</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Rango
+            <select id="readingsRangeSelect">
+              <option value="all">Todo el historial</option>
+              <option value="24h">Últimas 24 horas</option>
+              <option value="7d">Últimos 7 días</option>
+              <option value="30d">Últimos 30 días</option>
+              <option value="12m">Últimos 12 meses</option>
+              <option value="year">Año actual</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Agrupar por
+            <select id="readingsAggregationSelect">
+              <option value="hour">Hora</option>
+              <option value="day">Día</option>
+              <option value="week">Semana</option>
+              <option value="month">Mes</option>
+              <option value="year">Año</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <canvas id="moistureChart" height="280"></canvas>
+    </article>
+
+    <article class="panel chart-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Entorno</p>
+          <h3>Temperatura, humedad, radiación y suelo</h3>
+          <p class="section-mini-help">
+            Relaciona el ambiente con la pérdida de humedad: calor, baja humedad, radiación y viento aumentan la demanda.
+          </p>
+        </div>
+      </div>
+
+      <canvas id="environmentChart" height="280"></canvas>
+    </article>
+
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Interpretación</p>
+          <h3>Lectura actual del modelo</h3>
+          <p class="section-mini-help">
+            Resumen textual del comportamiento general y de la parcela seleccionada.
+          </p>
+        </div>
+      </div>
+
+      <div id="readingGlobalSummary" class="interpretation-box reading-global-summary"></div>
+      <div id="readingInterpretation" class="interpretation-box"></div>
+    </article>
+
+    <article class="panel panel-wide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Muestras agrupadas</p>
+          <h3>Resumen estadístico de lecturas</h3>
+          <p class="section-mini-help">
+            La tabla usa el rango y la agrupación seleccionados arriba. Los datos originales permanecen guardados con su fecha real.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap compact-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Muestras</th>
+              <th>Humedad prom.</th>
+              <th>Mín.</th>
+              <th>Máx.</th>
+              <th>Variación</th>
+              <th>Tendencia</th>
+            </tr>
+          </thead>
+          <tbody id="statisticsTableBody"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</section>

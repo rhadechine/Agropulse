@@ -1,0 +1,126 @@
+<section class="page-section active" id="section-overview">
+  <section class="summary-grid" aria-label="Resumen general">
+    <article class="hero-card hero-highlight">
+      <div class="hero-text">
+        <p class="hero-label">Recomendación del sistema</p>
+        <h3 id="globalRecommendationTitle">Analizando estado general...</h3>
+        <p id="globalRecommendationText">
+          Cargando información de suelo, ambiente, cultivo y balance hídrico.
+        </p>
+        <div class="recommendation-meta" id="globalRecommendationMeta"></div>
+      </div>
+
+      <div class="ring-block">
+        <div class="ring-score" id="riskRing">
+          <span id="riskScore">0</span>
+          <small>%</small>
+        </div>
+        <p>Necesidad promedio</p>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <p>Parcelas activas</p>
+      <h3 id="totalPlots">0</h3>
+      <span class="kpi-foot">Monitoreadas hoy</span>
+    </article>
+
+    <article class="kpi-card">
+      <p>Alertas activas</p>
+      <h3 id="activeAlerts">0</h3>
+      <span class="kpi-foot">Requieren revisión</span>
+    </article>
+
+    <article class="kpi-card">
+      <p>Agua ahorrada</p>
+      <h3 id="estimatedSavingsLiters">0 L</h3>
+      <span class="kpi-foot" id="estimatedSavingsPercent">0% vs riego fijo</span>
+    </article>
+  </section>
+
+  <section class="overview-grid">
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Parcela seleccionada</p>
+          <h3 id="overviewDetailTitle">Detalle rápido</h3>
+        </div>
+
+        <div class="overview-detail-actions">
+          <label class="overview-detail-select" for="overviewDetailPlotSelect">
+            <span>Parcela</span>
+            <select id="overviewDetailPlotSelect" aria-label="Seleccionar parcela para detalle rápido">
+              <option value="">Sin parcelas</option>
+            </select>
+          </label>
+
+          <button class="ghost-btn small-btn" type="button" data-jump="plots">
+            Ver parcelas
+          </button>
+        </div>
+      </div>
+
+      <div id="overviewDetailCard" class="detail-card compact-detail"></div>
+    </article>
+
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Indicadores rápidos</p>
+          <h3>Promedios del entorno</h3>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div>
+          <span>Humedad calibrada</span>
+          <strong id="avgSoilMoisture">0%</strong>
+        </div>
+
+        <div>
+          <span>Agua disponible</span>
+          <strong id="avgAvailableWater">0%</strong>
+        </div>
+
+        <div>
+          <span>Temperatura</span>
+          <strong id="avgTemperature">0°C</strong>
+        </div>
+
+        <div>
+          <span>Humedad ambiente</span>
+          <strong id="avgAirHumidity">0%</strong>
+        </div>
+
+        <div>
+          <span>ETc promedio</span>
+          <strong id="avgEtc">0 mm/día</strong>
+        </div>
+
+        <div>
+          <span>Déficit promedio</span>
+          <strong id="avgDeficitMm">0 mm</strong>
+        </div>
+
+        <div>
+          <span>Muestras</span>
+          <strong id="sampleCount">0</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Alertas prioritarias</p>
+          <h3>Lo que debes revisar primero</h3>
+        </div>
+        <button class="ghost-btn small-btn" type="button" data-jump="irrigation">
+          Ver historial
+        </button>
+      </div>
+
+      <div id="priorityAlertsList" class="alerts-list compact-list"></div>
+    </article>
+  </section>
+</section>

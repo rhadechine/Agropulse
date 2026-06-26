@@ -1,0 +1,121 @@
+<section class="page-section" id="section-irrigation">
+  <section class="charts-grid irrigation-grid">
+    <article class="panel chart-panel panel-wide irrigation-unified-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Riegos</p>
+          <h3>Análisis de riego optimizado</h3>
+          <p class="section-mini-help">
+            Integra comparación entre riego fijo y optimizado, eventos por periodo, filtros e historial auditable en una sola vista.
+          </p>
+        </div>
+
+        <div class="section-actions">
+          <span class="badge" id="irrigationAggregationLabel">Agrupado por día</span>
+
+          <button class="ghost-btn small-btn" id="resetIrrigationFiltersBtn" type="button">
+            Limpiar filtros
+          </button>
+
+          <button class="ghost-btn small-btn" id="exportIrrigationAuditBtn" type="button">
+            Exportar historial
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-help-card irrigation-filter-card">
+        <div>
+          <p class="eyebrow">Filtros de análisis</p>
+          <h4>Ver riegos por parcela, fuente, decisión, rango y agrupación</h4>
+          <p>
+            Estos filtros afectan el gráfico combinado, el resumen auditable y el historial.
+            El objetivo es evitar secciones repetidas y mostrar una lectura práctica del comportamiento de riego.
+          </p>
+        </div>
+
+        <div class="irrigation-controls">
+          <label class="compact-control">
+            Parcela
+            <select id="irrigationPlotFilter">
+              <option value="all">Todas</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Fuente
+            <select id="irrigationSourceFilter">
+              <option value="all">Todas</option>
+              <option value="automatic">Simulación automática</option>
+              <option value="manual">Manual</option>
+              <option value="scenario">Escenario</option>
+              <option value="generated">Generación controlada</option>
+              <option value="imported">Importación</option>
+              <option value="system">Sistema</option>
+              <option value="base">Sistema base</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Decisión
+            <select id="irrigationDecisionFilter">
+              <option value="all">Todas</option>
+              <option value="Riego urgente">Riego urgente</option>
+              <option value="Riego recomendado">Riego recomendado</option>
+              <option value="Riego automático aplicado">Riego automático aplicado</option>
+              <option value="Riego simulado">Riego simulado</option>
+              <option value="Riego registrado">Riego registrado</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Rango
+            <select id="irrigationPeriodFilter">
+              <option value="all">Todo el historial</option>
+              <option value="today">Hoy</option>
+              <option value="week">Últimos 7 días</option>
+              <option value="month">Últimos 30 días</option>
+              <option value="year">Último año</option>
+            </select>
+          </label>
+
+          <label class="compact-control">
+            Agrupar por
+            <select id="irrigationAggregationSelect">
+              <option value="hour">Hora</option>
+              <option value="day">Día</option>
+              <option value="week">Semana</option>
+              <option value="month">Mes</option>
+              <option value="year">Año</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-status-line irrigation-filter-status">
+        <strong id="irrigationFilteredResultsLabel">Historial completo</strong>
+        <span id="irrigationActiveFilterChips" class="active-filter-chips"></span>
+      </div>
+
+      <div class="irrigation-audit-summary" id="irrigationAuditSummary"></div>
+
+      <div class="irrigation-chart-shell">
+        <canvas id="waterChart" height="320"></canvas>
+      </div>
+
+      <div class="irrigation-history-panel">
+        <div class="section-heading irrigation-history-heading">
+          <div>
+            <p class="eyebrow">Bitácora auditable</p>
+            <h3>Historial de riego</h3>
+            <p class="section-mini-help">
+              Cada evento muestra parcela, fecha, decisión, motivo, fuente, litros aplicados,
+              comparación contra riego fijo, ahorro estimado, duración e índice de necesidad de riego.
+            </p>
+          </div>
+        </div>
+
+        <div id="irrigationLog" class="log-list scroll-list irrigation-audit-list"></div>
+      </div>
+    </article>
+  </section>
+</section>

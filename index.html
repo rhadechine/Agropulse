@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroPulse | Dashboard de riego inteligente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <div data-html-partial="src/html/layout/sidebar.html"></div>
+
+      <main class="main-content">
+        <div data-html-partial="src/html/layout/topbar.html"></div>
+        <div data-html-partial="src/html/sections/overview.html"></div>
+        <div data-html-partial="src/html/sections/plots.html"></div>
+        <div data-html-partial="src/html/sections/readings.html"></div>
+        <div data-html-partial="src/html/sections/irrigation.html"></div>
+        <div data-html-partial="src/html/sections/reports.html"></div>
+        <div data-html-partial="src/html/sections/data.html"></div>
+        <div data-html-partial="src/html/sections/help.html"></div>
+        <div data-html-partial="src/html/sections/settings.html"></div>
+      </main>
+    </div>
+
+    <div data-html-partial="src/html/overlays/manual-simulator.html"></div>
+    <div data-html-partial="src/html/overlays/data-quick-access.html"></div>
+    <div data-html-partial="src/html/overlays/plot-registration-modal.html"></div>
+    <div data-html-partial="src/html/overlays/simulation-modal.html"></div>
+    <div data-html-partial="src/html/overlays/system-feedback.html"></div>
+
+    <noscript>
+      <p>Este dashboard necesita JavaScript para cargar módulos HTML, simular datos y renderizar gráficos.</p>
+    </noscript>
+
+    <script src="src/js/app/core/html-loader.js"></script>
+  </body>
+</html>

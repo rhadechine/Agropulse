@@ -1,0 +1,617 @@
+.large-modal {
+  width: min(1040px, calc(100vw - 28px));
+  max-height: min(92vh, 920px);
+  overflow: auto;
+}
+
+.plot-form {
+  display: grid;
+  gap: 16px;
+}
+
+.plot-form-intro {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.plot-form-intro p {
+  margin: 0;
+}
+
+.plot-form-errors {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #fecaca;
+  background: var(--red-soft);
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+.plot-form-errors strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #7f1d1d;
+}
+
+.plot-form-errors p {
+  margin: 0 0 8px;
+}
+
+.plot-form-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.plot-form-errors li + li {
+  margin-top: 4px;
+}
+
+.plot-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel-strong);
+}
+
+.plot-mode-option {
+  display: grid;
+  gap: 4px;
+  min-height: 70px;
+  padding: 13px 14px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted-strong);
+  cursor: pointer;
+}
+
+.plot-mode-option strong {
+  color: var(--heading);
+  font-size: 0.94rem;
+}
+
+.plot-mode-option span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.plot-mode-option.active {
+  background: #ffffff;
+  border-color: var(--blue-soft-2);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+.plot-mode-option.active strong {
+  color: var(--blue);
+}
+
+.plot-mode-panel[hidden] {
+  display: none !important;
+}
+
+.plot-form-section {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.plot-form-section-title {
+  display: grid;
+  gap: 6px;
+}
+
+.plot-form-section-title strong {
+  color: var(--heading);
+}
+
+.plot-form-section-title span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.plot-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.plot-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.plot-form-grid input,
+.plot-form-grid select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.plot-form-grid input:focus,
+.plot-form-grid select:focus {
+  border-color: var(--blue-soft-2);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+.plot-form-grid input.is-invalid,
+.plot-form-grid select.is-invalid {
+  border-color: #ef4444;
+  background: #fff7f7;
+}
+
+.plot-form-grid input::placeholder {
+  color: #94a3b8;
+}
+
+.plot-form-grid select option {
+  background: #ffffff;
+  color: var(--text);
+}
+
+.preview-section {
+  background: var(--panel-strong);
+}
+
+.plot-registration-preview {
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.plot-registration-preview .preview-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.plot-registration-preview .preview-head strong {
+  color: var(--heading);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.plot-registration-preview .preview-head span {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.preview-decision-card {
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.preview-decision-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.preview-decision-card strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--heading);
+  font-size: 1.14rem;
+}
+
+.preview-decision-card p {
+  margin: 7px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.preview-grid div {
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.preview-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.preview-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+.preview-technical-note,
+.preview-reasons,
+.preview-batch-summary {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--muted-strong);
+  line-height: 1.5;
+}
+
+.preview-technical-note strong,
+.preview-reasons strong,
+.preview-batch-summary strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--heading);
+}
+
+.preview-technical-note p,
+.preview-reasons p,
+.preview-batch-summary p {
+  margin: 0;
+}
+
+.preview-reasons p + p,
+.preview-batch-summary p + p {
+  margin-top: 8px;
+}
+
+.preview-warning,
+.preview-error,
+.preview-ok {
+  padding: 12px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.preview-warning {
+  border: 1px solid #fde68a;
+  background: var(--yellow-soft);
+  color: #92400e;
+}
+
+.preview-error {
+  border: 1px solid #fecaca;
+  background: var(--red-soft);
+  color: #991b1b;
+}
+
+.preview-ok {
+  border: 1px solid #bbf7d0;
+  background: var(--green-soft);
+  color: #166534;
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: -24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #ffffff 28%);
+  z-index: 2;
+}
+
+.generated-plot-section {
+  background: var(--panel-strong);
+}
+
+.generated-standalone-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.plot-generator-actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.plot-generator-actions p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+
+.generated-actions {
+  justify-content: flex-end;
+}
+
+.plot-wizard-modal {
+  max-height: min(90vh, 860px);
+}
+
+.compact-intro {
+  padding: 12px 14px;
+}
+
+.plot-step-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  margin-bottom: 16px;
+}
+
+.plot-step-tab {
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plot-step-tab.active {
+  background: #ffffff;
+  color: var(--blue);
+  border-color: var(--blue-soft-2);
+}
+
+.plot-form-section[hidden] {
+  display: none;
+}
+
+.compact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.with-inline-control {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--muted-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.switch-row input {
+  accent-color: var(--blue);
+}
+
+.optional-warning {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.optional-warning[hidden],
+.optional-body[hidden] {
+  display: none;
+}
+
+.wizard-actions {
+  align-items: center;
+}
+
+.wizard-actions button[hidden] {
+  display: none;
+}
+
+/* Creación manual por grupos */
+.manual-batch-panel {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-strong);
+}
+
+.manual-batch-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.manual-batch-head strong {
+  display: block;
+  color: var(--heading);
+}
+
+.manual-batch-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+
+.manual-batch-builder[hidden] {
+  display: none;
+}
+
+.manual-batch-builder {
+  display: grid;
+  gap: 12px;
+}
+
+.manual-batch-list {
+  display: grid;
+  gap: 12px;
+}
+
+.manual-batch-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.manual-batch-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.manual-batch-card-head strong {
+  color: var(--heading);
+}
+
+.manual-batch-card-head button {
+  min-height: 34px;
+}
+
+.manual-batch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.manual-batch-grid label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.manual-batch-grid input,
+.manual-batch-grid select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: var(--text);
+  background: #ffffff;
+  outline: none;
+}
+
+.manual-batch-grid input:focus,
+.manual-batch-grid select:focus {
+  border-color: var(--blue-soft-2);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+.manual-batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.manual-batch-actions span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 980px) {
+  .plot-form-grid,
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plot-step-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .compact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-batch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manual-batch-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .plot-generator-actions,
+  .plot-mode-switch {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .plot-form-grid,
+  .preview-grid,
+  .plot-step-nav,
+  .manual-batch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plot-registration-preview .preview-head {
+    flex-direction: column;
+  }
+
+  .with-inline-control {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .sticky-actions button,
+  .manual-batch-actions button {
+    width: 100%;
+  }
+
+  .manual-batch-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
