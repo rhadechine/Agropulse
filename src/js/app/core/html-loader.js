@@ -16,12 +16,12 @@
     { src: "src/js/model/time-aggregation.js" },
     { src: "src/js/model/dashboard-summary.js" },
 
+    { src: "src/vendor/chart.umd.min.js" },
     { src: "src/js/charts/canvas-utils.js" },
     { src: "src/js/charts/moisture-chart.js" },
     { src: "src/js/charts/environment-chart.js" },
     { src: "src/js/charts/water-chart.js" },
-    { src: "src/js/charts/irrigation-chart.js" },
-    { src: "src/js/charts/statistics-chart.js" },
+    { src: "src/js/charts/report-chart.js" },
     { src: "src/js/charts/draw-visible-charts.js" },
 
     { src: "src/js/files/csv-workbook.js" },

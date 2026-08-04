@@ -97,3 +97,40 @@ textarea:focus-visible,
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- Retroalimentación visual de datos actualizados ---------- */
+
+@keyframes valuePulse {
+  0% {
+    box-shadow: 0 0 0 4px var(--blue-soft-2);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes listRefreshPulse {
+  0% {
+    box-shadow: 0 0 0 3px var(--blue-soft-2), inset 0 0 0 1px var(--blue-soft-2);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent, inset 0 0 0 1px transparent;
+  }
+}
+
+.value-pulse {
+  animation: valuePulse 900ms ease-out;
+}
+
+.list-refresh-pulse {
+  animation: listRefreshPulse 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-pulse,
+  .list-refresh-pulse {
+    animation: none;
+  }
+}

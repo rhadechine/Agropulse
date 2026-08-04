@@ -277,12 +277,12 @@
 .report-summary,
 .simulation-state {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 14px;
 }
 
 .simulation-config-summary {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
 .mini-stats div,
@@ -360,7 +360,7 @@
 
 .readings-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   min-width: min(100%, 620px);
   align-items: end;
@@ -410,7 +410,7 @@
 
 .irrigation-controls {
   display: grid;
-  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
   width: min(100%, 980px);
   align-items: end;
@@ -539,17 +539,8 @@
 }
 
 @media (max-width: 1180px) {
-  .readings-controls {
-    grid-template-columns: repeat(2, minmax(150px, 1fr));
-  }
-
   .irrigation-controls {
-    grid-template-columns: repeat(3, minmax(150px, 1fr));
     width: 100%;
-  }
-
-  .simulation-config-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -588,11 +579,6 @@
 
   .readings-controls {
     min-width: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .irrigation-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .settings-controls {

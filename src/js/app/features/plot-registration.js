@@ -1201,6 +1201,8 @@ function createSingleRegisteredPlot() {
   plots.push(newPlot);
   selectedPlotId = newPlot.id;
 
+  seedPlotReadingHistory(newPlot, generateHistoricalReadings(newPlot), "manual");
+
   setActiveDataSourceMode("base", `Parcela registrada manualmente · ${newPlot.name}`);
 
   recordSimulationRun(
@@ -1242,6 +1244,8 @@ function createBatchRegisteredPlots() {
   });
 
   plots.push(...createdPlots);
+
+  createdPlots.forEach((plot) => seedPlotReadingHistory(plot, generateHistoricalReadings(plot), "manual-batch"));
 
   if (createdPlots[0]) {
     selectedPlotId = createdPlots[0].id;

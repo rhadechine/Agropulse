@@ -104,6 +104,24 @@ function appendSensorReading(plot, reading = {}, source = "system") {
   return row;
 }
 
+function seedPlotReadingHistory(plot, rawReadings = [], source = "system") {
+  if (!plot || !Array.isArray(rawReadings) || !rawReadings.length) return [];
+
+  const normalized = rawReadings.map((reading) => normalizeReadingForStore(plot, reading, reading.source || source));
+
+  plot.history = normalized.slice(-MAX_STORED_READINGS_PER_PLOT);
+
+  sensorReadings = dedupeRowsById([...(Array.isArray(sensorReadings) ? sensorReadings : []), ...normalized]).sort(
+    (a, b) => new Date(a.timestamp) - new Date(b.timestamp),
+  );
+
+  syncPlotCurrentStateFromReading(plot, normalized[normalized.length - 1]);
+
+  if (typeof scheduleAppDataStateSave === "function") scheduleAppDataStateSave();
+
+  return normalized;
+}
+
 function syncPlotCurrentStateFromReading(plot, reading) {
   if (!plot || !reading) return plot;
 

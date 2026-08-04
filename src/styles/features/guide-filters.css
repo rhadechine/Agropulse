@@ -5,10 +5,8 @@
   align-items: stretch;
   padding: 18px;
   border-radius: 24px;
-  background:
-    linear-gradient(135deg, rgba(96, 165, 250, 0.12), transparent 36%),
-    rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--panel);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
 
@@ -30,7 +28,7 @@
 
 .guide-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 10px;
 }
 
@@ -41,7 +39,7 @@
   padding: 12px;
   border-radius: 18px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--panel-strong);
 }
 
 .guide-step-pill span,
@@ -60,14 +58,14 @@
 
 .guide-step-pill p {
   margin: 0;
-  color: #c8d8e9;
+  color: var(--muted);
   line-height: 1.45;
   font-size: 0.88rem;
 }
 
 .user-flow-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 14px;
   margin-top: 20px;
 }
@@ -79,13 +77,12 @@
   padding: 16px;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--panel-strong);
 }
 
 .primary-guide-card {
-  background:
-    linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(96, 165, 250, 0.055)),
-    rgba(255, 255, 255, 0.045);
+  border-color: var(--blue-soft-2);
+  background: var(--blue-soft) !important;
 }
 
 .guide-card strong {
@@ -108,9 +105,7 @@
   padding: 16px;
   margin-bottom: 14px;
   border-radius: 20px;
-  background:
-    linear-gradient(135deg, rgba(52, 211, 153, 0.075), transparent 42%),
-    rgba(255, 255, 255, 0.04);
+  background: var(--panel-strong);
   border: 1px solid var(--border);
 }
 
@@ -137,18 +132,18 @@
   padding: 14px;
   margin-bottom: 18px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--panel-strong);
   border: 1px solid var(--border);
 }
 
 .filters-row-advanced {
-  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   margin-bottom: 0;
 }
 
 .filters-row input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
   color: var(--text);
   padding: 12px 14px;
   border-radius: 14px;
@@ -156,7 +151,7 @@
 }
 
 .filters-row input::placeholder {
-  color: rgba(141, 164, 189, 0.66);
+  color: #94a3b8;
 }
 
 .filter-status-line {
@@ -169,7 +164,7 @@
 }
 
 .filter-status-line strong {
-  color: #dbeafe;
+  color: var(--heading);
   font-size: 0.92rem;
 }
 
@@ -185,14 +180,14 @@
   align-items: center;
   padding: 6px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(96, 165, 250, 0.11);
-  color: #cfe4ff;
+  border: 1px solid var(--blue-soft-2);
+  background: var(--blue-soft);
+  color: var(--blue-strong);
   font-size: 0.78rem;
 }
 
 .active-filter-chips .muted-chip {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--panel-strong);
   color: var(--muted);
 }
 
@@ -204,32 +199,13 @@
   max-width: 72ch;
 }
 
-@media (max-width: 1540px) {
-  .user-flow-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filters-row-advanced {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 1180px) {
   .section-guide-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .guide-steps {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .user-flow-grid,
-  .filters-row-advanced {
-    grid-template-columns: 1fr;
-  }
-
   .filter-help-card,
   .filter-status-line {
     flex-direction: column;

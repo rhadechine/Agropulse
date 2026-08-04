@@ -446,6 +446,8 @@ function buildGeneratedPlot(seedIndex = 0, selectionOverride = null) {
   applyEnvironmentRangeToPlot(generated, selection.environmentProfile, 2);
   normalizePlotTechnicalProfile?.(generated);
 
+  seedPlotReadingHistory(generated, generateHistoricalReadings(generated), "generated");
+
   return generated;
 }
 

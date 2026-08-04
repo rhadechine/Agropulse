@@ -103,223 +103,59 @@ function calculateWaterChartTotals(records = []) {
   };
 }
 
-function drawWaterChartSummaryBox(ctx, totals, width, padding) {
-  if (width < 620) return;
+const waterChartSummaryPlugin = {
+  id: "waterChartSummary",
+  afterDraw(chart) {
+    const totals = chart.options.plugins?.waterChartSummary?.totals;
+    if (!totals || chart.chartArea.right - chart.chartArea.left < 560) return;
 
-  const boxWidth = 250;
-  const boxHeight = 118;
-  const x = width - padding.right - boxWidth;
-  const y = 48;
-
-  ctx.save();
-
-  ctx.fillStyle = "#ffffff";
-  roundRect(ctx, x, y, boxWidth, boxHeight, 16);
-  ctx.fill();
-
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 1;
-  roundRect(ctx, x, y, boxWidth, boxHeight, 16);
-  ctx.stroke();
-
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "800 12px Inter, Arial, sans-serif";
-  ctx.fillText("Resumen filtrado", x + 14, y + 22);
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "11px Inter, Arial, sans-serif";
-  ctx.fillText(`Eventos: ${totals.eventCount}`, x + 14, y + 44);
-  ctx.fillText(`Optimizado: ${formatLiters(totals.totalOptimized)}`, x + 14, y + 62);
-  ctx.fillText(`Riego fijo: ${formatLiters(totals.totalConventional)}`, x + 14, y + 80);
-  ctx.fillText(`Ahorro: ${formatLiters(totals.totalSaved)} · ${totals.savedPercent}%`, x + 14, y + 98);
-  ctx.fillText(`INR prom.: ${totals.avgIndex}/100 · ${totals.totalDuration} min`, x + 14, y + 116);
-
-  ctx.restore();
-}
-
-function drawWaterChartAxisLabels(ctx, height, padding, maxLiters) {
-  ctx.save();
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "11px Inter, Arial, sans-serif";
-  ctx.fillText(formatLiters(maxLiters), 8, padding.top + 4);
-  ctx.fillText(formatLiters(Math.round(maxLiters / 2)), 8, padding.top + (height - padding.top - padding.bottom) / 2 + 4);
-  ctx.fillText("0 L", 20, height - padding.bottom);
-
-  ctx.restore();
-}
-
-function drawWaterChartLabels(ctx, items, points, height) {
-  const step = items.length > 14 ? Math.ceil(items.length / 8) : 1;
-
-  ctx.save();
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "11px Inter, Arial, sans-serif";
-
-  items.forEach((item, index) => {
-    if (index % step !== 0 && index !== items.length - 1) return;
-
-    const point = points[index];
-    if (!point) return;
+    const { ctx, chartArea } = chart;
+    const boxWidth = 210;
+    const boxHeight = 108;
+    const x = chartArea.right - boxWidth;
+    const y = chartArea.top + 6;
 
     ctx.save();
-    ctx.translate(point.x - 8, height - 16);
-    ctx.rotate(items.length > 8 ? -0.45 : 0);
-    ctx.fillText(item.compactLabel || item.periodLabel || item.period, 0, 0);
-    ctx.restore();
-  });
-
-  ctx.restore();
-}
-
-function drawWaterChartEventLine(ctx, chartEvents, width, height, padding) {
-  const chartWidth = width - padding.left - padding.right;
-  const chartHeight = height - padding.top - padding.bottom;
-
-  const maxEvents = Math.max(
-    ...chartEvents.map((item) => Number(item.events || 0)),
-    1,
-  );
-
-  const points = chartEvents.map((item, index) => {
-    const events = Number(item.events || 0);
-    const x =
-      padding.left +
-      (chartWidth / Math.max(chartEvents.length - 1, 1)) * index;
-    const y =
-      padding.top +
-      chartHeight -
-      (events / maxEvents) * chartHeight;
-
-    return {
-      x,
-      y,
-      value: events,
-      label: item.compactLabel || item.periodLabel || item.period,
-    };
-  });
-
-  if (!points.length) return points;
-
-  drawLine(ctx, points, "#2563eb", 2.5);
-
-  ctx.save();
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "700 10.5px Inter, Arial, sans-serif";
-
-  points.forEach((point, index) => {
-    if (
-      chartEvents.length > 12 &&
-      index !== 0 &&
-      index !== points.length - 1
-    ) {
-      return;
-    }
-
-    const text = `${point.value}`;
-    const textWidth = ctx.measureText(text).width;
-    const boxWidth = textWidth + 12;
-    const boxHeight = 20;
-    const x = Math.min(Math.max(point.x - boxWidth / 2, 6), width - boxWidth - 6);
-    const y = Math.max(padding.top + 4, point.y - 28);
 
     ctx.fillStyle = "#ffffff";
-    roundRect(ctx, x, y, boxWidth, boxHeight, 8);
+    roundRect(ctx, x, y, boxWidth, boxHeight, 14);
     ctx.fill();
 
-    ctx.strokeStyle = "#bfdbfe";
+    ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1;
-    roundRect(ctx, x, y, boxWidth, boxHeight, 8);
+    roundRect(ctx, x, y, boxWidth, boxHeight, 14);
     ctx.stroke();
 
-    ctx.fillStyle = "#1d4ed8";
-    ctx.fillText(text, x + 6, y + 14);
-  });
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 12px Inter, Arial, sans-serif";
+    ctx.fillText("Resumen filtrado", x + 12, y + 20);
 
-  ctx.restore();
-
-  return points;
-}
-
-function drawWaterChartBars(ctx, chartEvents, width, height, padding, maxLiters) {
-  const chartWidth = width - padding.left - padding.right;
-  const chartHeight = height - padding.top - padding.bottom;
-  const groupWidth = chartWidth / Math.max(chartEvents.length, 1);
-  const barWidth = Math.max(8, Math.min(20, groupWidth / 4));
-
-  chartEvents.forEach((item, index) => {
-    const centerX = padding.left + index * groupWidth + groupWidth / 2;
-    const conventionalLiters = Number(item.conventionalLiters || 0);
-    const optimizedLiters = Number(item.optimizedLiters || 0);
-    const savedLiters = Number(item.savedLiters || 0);
-
-    const conventionalHeight = (conventionalLiters / maxLiters) * chartHeight;
-    const optimizedHeight = (optimizedLiters / maxLiters) * chartHeight;
-    const savedHeight = (savedLiters / maxLiters) * chartHeight;
-
-    const conventionalY = padding.top + chartHeight - conventionalHeight;
-    const optimizedY = padding.top + chartHeight - optimizedHeight;
-    const savedY = padding.top + chartHeight - savedHeight;
-
-    ctx.fillStyle = "#f59e0b";
-    roundRect(
-      ctx,
-      centerX - barWidth - 4,
-      conventionalY,
-      barWidth,
-      conventionalHeight,
-      8,
+    ctx.fillStyle = "#64748b";
+    ctx.font = "11px Inter, Arial, sans-serif";
+    ctx.fillText(`Eventos: ${totals.eventCount}`, x + 12, y + 40);
+    ctx.fillText(`Optimizado: ${formatLiters(totals.totalOptimized)}`, x + 12, y + 58);
+    ctx.fillText(`Riego fijo: ${formatLiters(totals.totalConventional)}`, x + 12, y + 76);
+    ctx.fillText(
+      `Ahorro: ${formatLiters(totals.totalSaved)} · ${totals.savedPercent}%`,
+      x + 12,
+      y + 94,
     );
-    ctx.fill();
 
-    ctx.fillStyle = "#16a34a";
-    roundRect(
-      ctx,
-      centerX,
-      optimizedY,
-      barWidth,
-      optimizedHeight,
-      8,
-    );
-    ctx.fill();
-
-    ctx.fillStyle = "rgba(37, 99, 235, 0.45)";
-    roundRect(
-      ctx,
-      centerX + barWidth + 4,
-      savedY,
-      barWidth,
-      savedHeight,
-      8,
-    );
-    ctx.fill();
-  });
-}
+    ctx.restore();
+  },
+};
 
 function drawWaterChart() {
   const canvas = document.getElementById("waterChart");
   if (!canvas) return;
 
-  const { ctx, width, height } = setupCanvas(canvas, 320);
   const period = getValidAggregationPeriod(selectedIrrigationAggregationPeriod, "day");
   const records = getWaterChartRecords();
   const chartEvents = getWaterChartGroupedEvents(period).slice(-36);
 
-  const padding = {
-    top: 52,
-    right: width >= 720 ? 32 : 24,
-    bottom: chartEvents.length > 10 ? 64 : 52,
-    left: 58,
-  };
-
-  const chartHeight = height - padding.top - padding.bottom;
-
   if (!records.length || !chartEvents.length) {
     drawEmptyChartMessage(
-      ctx,
-      width,
-      height,
+      canvas,
       "Sin riegos para analizar",
       "El gráfico se llenará cuando existan eventos de riego dentro de los filtros actuales.",
     );
@@ -327,63 +163,116 @@ function drawWaterChart() {
   }
 
   const totals = calculateWaterChartTotals(records);
+  const labels = chartEvents.map((item) => item.compactLabel || item.periodLabel || item.period);
 
-  const maxLiters = Math.max(
-    ...chartEvents.flatMap((item) => [
-      Number(item.conventionalLiters || 0),
-      Number(item.optimizedLiters || 0),
-      Number(item.savedLiters || 0),
-    ]),
-    1000,
-  );
-
-  drawGrid(ctx, width, height, padding);
-  drawWaterChartAxisLabels(ctx, height, padding, maxLiters);
-
-  ctx.save();
-
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "800 13px Inter, Arial, sans-serif";
-  ctx.fillText(
-    `Riego fijo vs optimizado · eventos por periodo · ${getAggregationSummaryLabel(period)}`,
-    padding.left,
-    20,
-  );
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "12px Inter, Arial, sans-serif";
-  ctx.fillText(getWaterChartFilterSummary(), padding.left, 38);
-
-  ctx.restore();
-
-  drawWaterChartBars(ctx, chartEvents, width, height, padding, maxLiters);
-  const eventPoints = drawWaterChartEventLine(
-    ctx,
-    chartEvents,
-    width,
-    height,
-    padding,
-  );
-
-  drawWaterChartLabels(ctx, chartEvents, eventPoints, height);
-  drawWaterChartSummaryBox(ctx, totals, width, padding);
-
-  drawLegend(
-    ctx,
-    [
-      { label: "Riego fijo", color: "#f59e0b" },
-      { label: "Optimizado", color: "#16a34a" },
-      { label: "Ahorro", color: "#2563eb" },
-      { label: "Eventos", color: "#1d4ed8" },
-    ],
-    padding.left,
-    height - 4,
-  );
-
-  ctx.save();
-  ctx.fillStyle = "#64748b";
-  ctx.font = "11px Inter, Arial, sans-serif";
-  ctx.fillText("Litros", 10, padding.top + chartHeight / 2);
-  ctx.fillText("La línea azul representa número de eventos por periodo.", padding.left, height - 22);
-  ctx.restore();
+  renderChartInstance(canvas, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          type: "bar",
+          label: "Riego fijo",
+          data: chartEvents.map((item) => Number(item.conventionalLiters || 0)),
+          backgroundColor: "#f59e0b",
+          borderRadius: 6,
+          yAxisID: "y",
+          order: 3,
+        },
+        {
+          type: "bar",
+          label: "Optimizado",
+          data: chartEvents.map((item) => Number(item.optimizedLiters || 0)),
+          backgroundColor: "#16a34a",
+          borderRadius: 6,
+          yAxisID: "y",
+          order: 2,
+        },
+        {
+          type: "bar",
+          label: "Ahorro",
+          data: chartEvents.map((item) => Number(item.savedLiters || 0)),
+          backgroundColor: "rgba(37, 99, 235, 0.45)",
+          borderRadius: 6,
+          yAxisID: "y",
+          order: 1,
+        },
+        {
+          type: "line",
+          label: "Eventos",
+          data: chartEvents.map((item) => Number(item.events || 0)),
+          borderColor: "#1d4ed8",
+          backgroundColor: "#1d4ed8",
+          pointBackgroundColor: "#ffffff",
+          pointBorderColor: "#1d4ed8",
+          pointBorderWidth: 2,
+          pointRadius: 3.5,
+          borderWidth: 2.5,
+          fill: false,
+          tension: 0.25,
+          yAxisID: "y1",
+          order: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: {
+          ticks: { autoSkip: true, maxRotation: 45, minRotation: 0 },
+          grid: { display: false },
+        },
+        y: {
+          position: "left",
+          beginAtZero: true,
+          ticks: { callback: (value) => formatLiters(value) },
+          grid: { color: "rgba(148, 163, 184, 0.22)" },
+          title: { display: true, text: "Litros", color: "#64748b" },
+        },
+        y1: {
+          position: "right",
+          beginAtZero: true,
+          ticks: { precision: 0 },
+          grid: { display: false },
+          title: { display: true, text: "Eventos", color: "#64748b" },
+        },
+      },
+      plugins: {
+        title: {
+          display: true,
+          text: `Riego fijo vs optimizado · eventos por periodo · ${getAggregationSummaryLabel(period)}`,
+          align: "start",
+          color: "#0f172a",
+          font: { weight: "800", size: 13 },
+          padding: { bottom: 2 },
+        },
+        subtitle: {
+          display: true,
+          text: getWaterChartFilterSummary(),
+          align: "start",
+          color: "#64748b",
+          font: { size: 12, weight: "400" },
+          padding: { bottom: 12 },
+        },
+        legend: {
+          position: "bottom",
+          labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8 },
+        },
+        tooltip: {
+          callbacks: {
+            label: (context) => {
+              if (context.dataset.label === "Eventos") {
+                return `Eventos: ${context.formattedValue}`;
+              }
+              return `${context.dataset.label}: ${formatLiters(context.raw)}`;
+            },
+          },
+        },
+        waterChartSummary: { totals },
+      },
+    },
+    plugins: [waterChartSummaryPlugin],
+  });
 }

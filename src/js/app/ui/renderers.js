@@ -1,7 +1,37 @@
 function setTextById(id, value) {
   const element = document.getElementById(id);
 
-  if (element) element.textContent = value;
+  if (!element) return;
+
+  const nextValue = String(value);
+
+  if (element.textContent !== nextValue) {
+    element.textContent = nextValue;
+    pulseValue(element);
+  }
+}
+
+function pulseValue(element) {
+  if (!element) return;
+
+  element.classList.remove("value-pulse");
+  // Forzar reflow para poder reiniciar la animación en cambios consecutivos.
+  void element.offsetWidth;
+  element.classList.add("value-pulse");
+}
+
+function setHtmlWithPulse(element, html) {
+  if (!element) return;
+
+  const changed = element.innerHTML !== html;
+
+  element.innerHTML = html;
+
+  if (changed) {
+    element.classList.remove("list-refresh-pulse");
+    void element.offsetWidth;
+    element.classList.add("list-refresh-pulse");
+  }
 }
 
 function getEmptySystemActionsHtml(
@@ -105,7 +135,13 @@ function renderKPIs() {
   setTextById("riskScore", summary.riskScore);
 
   const riskRing = document.getElementById("riskRing");
-  if (riskRing) riskRing.style.setProperty("--score", `${summary.riskScore}%`);
+  if (riskRing) {
+    const nextScore = `${summary.riskScore}%`;
+    if (riskRing.style.getPropertyValue("--score") !== nextScore) {
+      riskRing.style.setProperty("--score", nextScore);
+      pulseValue(riskRing);
+    }
+  }
 
   setTextById(
     "sidebarProfileLabel",
@@ -504,7 +540,10 @@ function renderTable() {
     return;
   }
 
-  dom.plotsCardsGrid.innerHTML = filteredPlots.map(getPlotCardHtml).join("");
+  setHtmlWithPulse(
+    dom.plotsCardsGrid,
+    filteredPlots.map(getPlotCardHtml).join(""),
+  );
 
   dom.plotsCardsGrid.querySelectorAll("[data-plot-id]").forEach((card) => {
     card.addEventListener("click", () =>
@@ -588,12 +627,15 @@ function renderAlerts() {
         .join("")
     : '<p class="empty-state">No hay alertas activas con las condiciones actuales.</p>';
 
-  if (dom.alertsList) dom.alertsList.innerHTML = html;
+  if (dom.alertsList) setHtmlWithPulse(dom.alertsList, html);
 
   if (dom.priorityAlertsList) {
-    dom.priorityAlertsList.innerHTML = alertData.length
-      ? html
-      : '<p class="empty-state">No hay alertas prioritarias.</p>';
+    setHtmlWithPulse(
+      dom.priorityAlertsList,
+      alertData.length
+        ? html
+        : '<p class="empty-state">No hay alertas prioritarias.</p>',
+    );
   }
 }
 
@@ -867,7 +909,9 @@ function renderLog() {
   renderIrrigationAuditSummary(records);
 
   if (!allRecords.length) {
-    dom.irrigationLog.innerHTML = `
+    setHtmlWithPulse(
+      dom.irrigationLog,
+      `
       <div class="empty-state empty-state-panel">
         <strong>No hay riegos registrados todavía</strong>
         <p>
@@ -875,24 +919,28 @@ function renderLog() {
           simulación automática con decisión de riego, importación o registro futuro de riego manual.
         </p>
       </div>
-    `;
+    `,
+    );
     return;
   }
 
   if (!records.length) {
-    dom.irrigationLog.innerHTML = `
+    setHtmlWithPulse(
+      dom.irrigationLog,
+      `
       <div class="empty-state empty-state-panel">
         <strong>No hay eventos para los filtros actuales</strong>
         <p>Limpia los filtros o cambia la parcela, fuente, decisión o rango seleccionado.</p>
       </div>
-    `;
+    `,
+    );
     return;
   }
 
-  dom.irrigationLog.innerHTML = records
-    .slice(0, 120)
-    .map(renderIrrigationAuditRecord)
-    .join("");
+  setHtmlWithPulse(
+    dom.irrigationLog,
+    records.slice(0, 120).map(renderIrrigationAuditRecord).join(""),
+  );
 }
 
 function resetIrrigationAuditFilters() {
@@ -1282,6 +1330,28 @@ function renderReadingInterpretation() {
   dom.readingInterpretation.innerHTML = buildPlotBehaviorText(plot, readings);
 }
 
+function buildTrendSparklineSvg(series = [], trend = "Estable") {
+  const values = Array.isArray(series) && series.length ? series : [0];
+  const width = 64;
+  const height = 24;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(max - min, 1);
+  const stepX = values.length > 1 ? width / (values.length - 1) : 0;
+
+  const points = values
+    .map((value, index) => `${round(index * stepX, 1)},${round(height - ((value - min) / span) * height, 1)}`)
+    .join(" ");
+
+  const color = trend === "Sube" ? "#16a34a" : trend === "Baja" ? "#dc2626" : "#64748b";
+
+  return `
+    <svg class="trend-sparkline" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="Tendencia: ${escapeHtml(trend)}">
+      <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  `;
+}
+
 function renderStatisticsTable() {
   const rows = aggregateReadingsByPeriod(
     getFilteredAllReadings(),
@@ -1291,29 +1361,36 @@ function renderStatisticsTable() {
   if (!dom.statisticsTableBody) return;
 
   if (!rows.length) {
-    dom.statisticsTableBody.innerHTML =
-      '<tr><td colspan="7" class="empty-state">Sin muestras registradas para el rango seleccionado. Cambia el rango, simula, importa o guarda lecturas.</td></tr>';
+    setHtmlWithPulse(
+      dom.statisticsTableBody,
+      '<tr><td colspan="7" class="empty-state">Sin muestras registradas para el rango seleccionado. Cambia el rango, simula, importa o guarda lecturas.</td></tr>',
+    );
     return;
   }
 
-  dom.statisticsTableBody.innerHTML = rows
+  const html = rows
     .map(
       (item) => `
       <tr>
-        <td>
+        <td data-label="Periodo">
           <strong>${escapeHtml(item.periodLabel || item.periodKey)}</strong>
           <small>${escapeHtml(item.periodKey)}</small>
         </td>
-        <td>${item.samples}</td>
-        <td>${item.avgSoil}%</td>
-        <td>${item.minSoil}%</td>
-        <td>${item.maxSoil}%</td>
-        <td>${item.deltaSoil}%</td>
-        <td>${escapeHtml(item.trend)}</td>
+        <td data-label="Muestras">${item.samples}</td>
+        <td data-label="Humedad prom.">${item.avgSoil}%</td>
+        <td data-label="Mín.">${item.minSoil}%</td>
+        <td data-label="Máx.">${item.maxSoil}%</td>
+        <td data-label="Variación">${item.deltaSoil}%</td>
+        <td data-label="Tendencia" class="trend-cell">
+          ${buildTrendSparklineSvg(item.soilSeries, item.trend)}
+          <small>${escapeHtml(item.trend)}</small>
+        </td>
       </tr>
     `,
     )
     .join("");
+
+  setHtmlWithPulse(dom.statisticsTableBody, html);
 }
 
 function renderProfileSummary() {

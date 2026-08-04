@@ -22,7 +22,7 @@
 
 .weights-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
 }
 
@@ -68,6 +68,12 @@ td small {
   display: block;
   margin-top: 5px;
   color: var(--muted);
+}
+
+.trend-sparkline {
+  display: block;
+  width: 64px;
+  height: 24px;
 }
 
 tr.row-clickable {
@@ -218,7 +224,7 @@ tr.selected-row {
 
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
 }
 
@@ -288,7 +294,7 @@ tr.selected-row {
 
 .range-labels {
   display: grid;
-  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 8px;
   margin-top: 10px;
   color: var(--muted);
@@ -614,15 +620,29 @@ canvas {
   border: 1px solid var(--border);
 }
 
+/* Fixed-height box so Chart.js (responsive + maintainAspectRatio:false)
+   measures a stable parent instead of the canvas's own last rendered
+   size, which otherwise feeds back into itself and grows without bound. */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.canvas-wrap canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
 .actions-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
 }
 
 .decision-guide {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
@@ -720,7 +740,7 @@ input:disabled {
 
 .plots-section-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 12px;
   margin: 16px 0;
 }
@@ -889,22 +909,7 @@ input:disabled {
   line-height: 1.5;
 }
 
-@media (max-width: 1020px) {
-  .plots-section-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .range-labels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
-  .weights-grid,
-  .actions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .side-detail-panel {
     position: static;
   }
@@ -950,5 +955,78 @@ input:disabled {
 
   .irrigation-audit-item {
     padding: 14px;
+  }
+
+  /* Tablas de datos como tarjetas apiladas: evita scroll horizontal y
+     mantiene cada valor asociado a su etiqueta mediante data-label. */
+  .fixed-table,
+  .compact-table {
+    max-height: none;
+  }
+
+  .table-wrap table {
+    min-width: 0;
+  }
+
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr {
+    display: block;
+    width: 100%;
+  }
+
+  .table-wrap tr {
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+
+  .table-wrap tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .table-wrap td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    white-space: normal;
+  }
+
+  .table-wrap td:last-child {
+    border-bottom: none;
+  }
+
+  .table-wrap td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    margin-right: 12px;
+    color: var(--muted-strong);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-align: left;
+  }
+
+  .table-wrap td[data-label="Periodo"] {
+    display: block;
+    text-align: left;
+  }
+
+  .table-wrap td[data-label="Periodo"]::before {
+    display: block;
+    margin: 0 0 4px;
   }
 }

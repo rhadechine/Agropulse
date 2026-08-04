@@ -7,4 +7,9 @@ function drawVisibleCharts() {
   if (currentSection === "irrigation") {
     drawWaterChart();
   }
+
+  if (currentSection === "reports") {
+    drawReportWaterChart();
+    drawReportPlotIndexChart();
+  }
 }

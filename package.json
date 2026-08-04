@@ -5,5 +5,8 @@
   "description": "Dashboard modular de simulación de riego inteligente en HTML, CSS y JavaScript vanilla.",
   "scripts": {
     "start": "npx serve ."
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
   }
 }

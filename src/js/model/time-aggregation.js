@@ -286,6 +286,7 @@ function aggregateReadingsByPeriod(readings = [], period = "day") {
       waterApplied: round(sumNumericValues(sortedRows, "waterApplied"), 1),
       deltaSoil: round(deltaSoil, 1),
       trend: getTrendLabel(deltaSoil),
+      soilSeries: sortedRows.map((row) => round(Number(row.soilMoisture || 0), 1)),
     };
   });
 }
